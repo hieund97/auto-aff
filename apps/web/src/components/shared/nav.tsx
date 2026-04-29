@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
 
 const links = [
   { label: "Tinh nang", href: "#features" },
@@ -17,12 +19,12 @@ export function Nav() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-0 text-xl font-bold">
-          <span className="text-slate-900">Auto</span>
-          <span className="text-blue-600">Aff</span>
+          <span className="text-text">Auto</span>
+          <span className="text-primary">Aff</span>
         </Link>
 
         {/* Desktop links */}
@@ -31,7 +33,7 @@ export function Nav() {
             <Link
               key={link.label}
               href={link.href}
-              className="text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+              className="text-sm font-medium text-text-muted transition-colors hover:text-text"
             >
               {link.label}
             </Link>
@@ -40,6 +42,8 @@ export function Nav() {
 
         {/* Desktop actions */}
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
+          <LanguageSwitcher />
           <Link href="/login">
             <Button variant="ghost" size="sm">
               Dang nhap
@@ -54,7 +58,7 @@ export function Nav() {
 
         {/* Mobile menu button */}
         <button
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-500 hover:bg-slate-100 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg p-2 text-text-muted hover:bg-surface-hover md:hidden"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
@@ -64,13 +68,13 @@ export function Nav() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-6 pb-4 md:hidden">
+        <div className="border-t border-border bg-surface px-6 pb-4 md:hidden">
           <nav className="flex flex-col gap-3 py-4">
             {links.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-sm font-medium text-slate-500 transition-colors hover:text-slate-900"
+                className="text-sm font-medium text-text-muted transition-colors hover:text-text"
                 onClick={() => setMobileOpen(false)}
               >
                 {link.label}

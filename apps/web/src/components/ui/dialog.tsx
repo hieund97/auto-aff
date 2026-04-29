@@ -115,7 +115,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/40"
+        className="absolute inset-0 bg-black/40 dark:bg-black/60"
         onClick={() => setOpen(false)}
         aria-hidden
       />
@@ -126,7 +126,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
         role="dialog"
         aria-modal="true"
         className={cn(
-          "relative z-10 w-full max-w-lg rounded-xl border border-slate-200 bg-white p-6 shadow-lg",
+          "relative z-10 w-full max-w-lg rounded-xl border border-border bg-surface p-6 shadow-lg",
           "animate-in fade-in-0 zoom-in-95",
           className,
         )}
@@ -134,7 +134,7 @@ export function DialogContent({ children, className }: DialogContentProps) {
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="absolute right-4 top-4 rounded-lg p-1 text-slate-400 hover:text-slate-900 transition-colors"
+          className="absolute right-4 top-4 rounded-lg p-1 text-text-faint hover:text-text transition-colors"
           aria-label="Close"
         >
           <X className="h-4 w-4" />
@@ -157,7 +157,7 @@ export function DialogTitle({
   className?: string;
 }) {
   return (
-    <h2 className={cn("text-lg font-semibold text-slate-900", className)}>
+    <h2 className={cn("text-lg font-semibold text-text", className)}>
       {children}
     </h2>
   );
@@ -171,7 +171,7 @@ export function DialogDescription({
   className?: string;
 }) {
   return (
-    <p className={cn("mt-1 text-sm text-slate-500", className)}>{children}</p>
+    <p className={cn("mt-1 text-sm text-text-muted", className)}>{children}</p>
   );
 }
 

@@ -21,7 +21,7 @@ export const TableHeader = forwardRef<
 >(({ className, ...props }, ref) => (
   <thead
     ref={ref}
-    className={cn("border-b border-slate-200", className)}
+    className={cn("border-b border-border", className)}
     {...props}
   />
 ));
@@ -46,7 +46,7 @@ export const TableRow = forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b border-slate-200 transition-colors hover:bg-slate-50",
+      "border-b border-border transition-colors hover:bg-surface-hover",
       className,
     )}
     {...props}
@@ -61,7 +61,7 @@ export const TableHead = forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-10 px-4 text-left align-middle text-xs font-medium uppercase tracking-wide text-slate-500",
+      "h-10 px-4 text-left align-middle text-xs font-medium uppercase tracking-wide text-text-muted",
       className,
     )}
     {...props}
@@ -75,7 +75,7 @@ export const TableCell = forwardRef<
 >(({ className, ...props }, ref) => (
   <td
     ref={ref}
-    className={cn("px-4 py-3 align-middle text-slate-900", className)}
+    className={cn("px-4 py-3 align-middle text-text", className)}
     {...props}
   />
 ));

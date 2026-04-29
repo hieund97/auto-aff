@@ -2,7 +2,7 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  default: "bg-slate-100 text-slate-700",
+  default: "bg-surface-hover text-text-muted",
   success: "bg-green-50 text-green-700",
   warning: "bg-amber-50 text-amber-700",
   error: "bg-red-50 text-red-700",

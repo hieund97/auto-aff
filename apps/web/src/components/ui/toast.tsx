@@ -110,17 +110,17 @@ function ToastItem({
   return (
     <div
       className={cn(
-        "pointer-events-auto flex items-center gap-3 rounded-xl border bg-white px-4 py-3 shadow-lg",
+        "pointer-events-auto flex items-center gap-3 rounded-xl border bg-surface px-4 py-3 shadow-lg",
         "animate-in slide-in-from-right-full fade-in-0",
         borderColors[toast.variant],
       )}
     >
       {icons[toast.variant]}
-      <p className="text-sm text-slate-900">{toast.message}</p>
+      <p className="text-sm text-text">{toast.message}</p>
       <button
         type="button"
         onClick={() => onDismiss(toast.id)}
-        className="ml-auto rounded-lg p-1 text-slate-400 hover:text-slate-900 transition-colors"
+        className="ml-auto rounded-lg p-1 text-text-faint hover:text-text transition-colors"
         aria-label="Dismiss"
       >
         <X className="h-3.5 w-3.5" />

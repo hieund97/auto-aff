@@ -8,7 +8,7 @@ export function Skeleton({ className }: SkeletonProps) {
   return (
     <div
       className={cn(
-        "animate-pulse rounded-lg bg-slate-200",
+        "animate-pulse rounded-lg bg-surface-hover",
         className,
       )}
     />
@@ -23,7 +23,7 @@ export function SkeletonCard({ className }: SkeletonProps) {
   return (
     <div
       className={cn(
-        "rounded-xl border border-slate-200 bg-white p-6 shadow-sm",
+        "rounded-xl border border-border bg-surface p-6 shadow-sm",
         className,
       )}
     >

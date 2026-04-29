@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 
 const variants = {
   primary:
-    "bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-600",
+    "bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary",
   outline:
-    "border border-slate-200 bg-white text-slate-900 hover:bg-slate-50 focus-visible:ring-blue-600",
+    "border border-border bg-surface text-text hover:bg-surface-hover focus-visible:ring-primary",
   ghost:
-    "text-slate-900 hover:bg-slate-100 focus-visible:ring-blue-600",
+    "text-text hover:bg-surface-hover focus-visible:ring-primary",
 } as const;
 
 const sizes = {

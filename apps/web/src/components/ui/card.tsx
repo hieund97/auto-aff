@@ -9,7 +9,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl border border-slate-200 bg-white shadow-sm",
+        "rounded-xl border border-border bg-surface shadow-sm",
         className,
       )}
       {...props}
@@ -26,7 +26,7 @@ export function CardHeader({
 }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("border-b border-slate-200 px-6 py-4", className)}
+      className={cn("border-b border-border px-6 py-4", className)}
       {...props}
     >
       {children}
@@ -54,7 +54,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        "border-t border-slate-200 px-6 py-4",
+        "border-t border-border px-6 py-4",
         className,
       )}
       {...props}
