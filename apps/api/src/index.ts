@@ -1,0 +1,21 @@
+import Fastify from "fastify";
+import cors from "@fastify/cors";
+import { config } from "./config.js";
+import prismaPlugin from "./plugins/prisma.js";
+import redisPlugin from "./plugins/redis.js";
+
+export async function buildApp() {
+  const app = Fastify({ logger: config.NODE_ENV !== "test" });
+
+  await app.register(cors, { origin: config.WEB_URL });
+  await app.register(prismaPlugin);
+  await app.register(redisPlugin);
+
+  app.get("/health", async () => ({ status: "ok" }));
+
+  return app;
+}
+
+// Start server when run directly
+const app = await buildApp();
+await app.listen({ port: config.PORT, host: "0.0.0.0" });
