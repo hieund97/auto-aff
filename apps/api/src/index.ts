@@ -3,6 +3,8 @@ import cors from "@fastify/cors";
 import { config } from "./config.js";
 import prismaPlugin from "./plugins/prisma.js";
 import redisPlugin from "./plugins/redis.js";
+import authPlugin from "./plugins/auth.js";
+import authRoutes from "./modules/auth/auth.routes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: config.NODE_ENV !== "test" });
@@ -10,6 +12,9 @@ export async function buildApp() {
   await app.register(cors, { origin: config.WEB_URL });
   await app.register(prismaPlugin);
   await app.register(redisPlugin);
+  await app.register(authPlugin);
+
+  await app.register(authRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
 
