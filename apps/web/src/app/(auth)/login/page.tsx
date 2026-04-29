@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/components/shared/auth-provider";
 import { apiClient, ApiError } from "@/lib/api";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 import type { AuthUser } from "@/lib/auth";
 
 interface LoginResponse {
@@ -19,6 +20,7 @@ interface LoginResponse {
 export default function LoginPage() {
   const router = useRouter();
   const { login } = useAuth();
+  const { t } = useTranslation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -51,12 +53,12 @@ export default function LoginPage() {
       if (err instanceof ApiError) {
         try {
           const body = JSON.parse(err.body);
-          setError(body.message ?? "Email hoac mat khau khong chinh xac.");
+          setError(body.message ?? t("auth.loginError"));
         } catch {
-          setError("Email hoac mat khau khong chinh xac.");
+          setError(t("auth.loginError"));
         }
       } else {
-        setError("Khong the ket noi den server. Vui long thu lai.");
+        setError(t("auth.networkError"));
       }
     } finally {
       setLoading(false);
@@ -64,16 +66,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-0 text-2xl font-bold">
-            <span className="text-slate-900">Auto</span>
+            <span className="text-text">Auto</span>
             <span className="text-blue-600">Aff</span>
           </Link>
-          <p className="mt-2 text-sm text-slate-500">
-            Dang nhap vao tai khoan cua ban
+          <p className="mt-2 text-sm text-text-muted">
+            {t("auth.loginTitle")}
           </p>
         </div>
 
@@ -83,7 +85,7 @@ export default function LoginPage() {
               {/* Email */}
               <div className="relative">
                 <Input
-                  label="Email"
+                  label={t("auth.email")}
                   type="email"
                   placeholder="you@example.com"
                   value={email}
@@ -91,13 +93,13 @@ export default function LoginPage() {
                   required
                   autoComplete="email"
                 />
-                <Mail className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-slate-400" />
+                <Mail className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-text-faint" />
               </div>
 
               {/* Password */}
               <div className="relative">
                 <Input
-                  label="Mat khau"
+                  label={t("auth.password")}
                   type={showPassword ? "text" : "password"}
                   placeholder="••••••••"
                   value={password}
@@ -108,8 +110,8 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-[38px] text-slate-400 hover:text-slate-600 transition-colors"
-                  aria-label={showPassword ? "An mat khau" : "Hien mat khau"}
+                  className="absolute right-3 top-[38px] text-text-faint hover:text-text-muted transition-colors"
+                  aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -123,9 +125,9 @@ export default function LoginPage() {
               <div className="flex justify-end">
                 <Link
                   href="/forgot-password"
-                  className="text-sm text-blue-600 hover:text-blue-700 transition-colors"
+                  className="text-sm text-primary hover:text-primary-hover transition-colors"
                 >
-                  Quen mat khau?
+                  {t("auth.forgotPassword")}
                 </Link>
               </div>
 
@@ -143,20 +145,20 @@ export default function LoginPage() {
                 className="w-full"
                 size="lg"
               >
-                Dang nhap
+                {t("auth.login")}
               </Button>
             </form>
           </CardContent>
         </Card>
 
         {/* Register link */}
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Chua co tai khoan?{" "}
+        <p className="mt-6 text-center text-sm text-text-muted">
+          {t("auth.noAccount")}{" "}
           <Link
             href="/register"
-            className="font-medium text-blue-600 hover:text-blue-700 transition-colors"
+            className="font-medium text-primary hover:text-primary-hover transition-colors"
           >
-            Dang ky
+            {t("auth.register")}
           </Link>
         </p>
       </div>

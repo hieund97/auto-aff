@@ -32,6 +32,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, ApiError } from "@/lib/api";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -40,7 +41,7 @@ import { apiClient, ApiError } from "@/lib/api";
 interface ApiKey {
   id: string;
   name: string;
-  key: string; // masked: first 8 chars + "..."
+  key: string;
   createdAt: string;
   lastUsedAt: string | null;
   requestsToday: number;
@@ -50,18 +51,8 @@ interface ApiKey {
 interface CreateApiKeyResponse {
   id: string;
   name: string;
-  key: string; // plaintext, shown only once
+  key: string;
 }
-
-/* ------------------------------------------------------------------ */
-/*  Plan limits                                                        */
-/* ------------------------------------------------------------------ */
-
-const PLAN_LIMITS: Record<string, { label: string; limit: string }> = {
-  free: { label: "Free", limit: "Khong co quyen truy cap API" },
-  pro: { label: "Pro", limit: "1,000 requests/ngay" },
-  business: { label: "Business", limit: "10,000 requests/ngay" },
-};
 
 /* ------------------------------------------------------------------ */
 /*  Create API Key Dialog                                              */
@@ -77,6 +68,7 @@ function CreateKeyDialog({
   onSuccess: () => void;
 }) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [createdKey, setCreatedKey] = useState<string | null>(null);
@@ -102,12 +94,12 @@ function CreateKeyDialog({
         name: trimmed,
       });
       setCreatedKey(data.key);
-      toast("API key da duoc tao thanh cong!", "success");
+      toast(t("common.copied"), "success");
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the tao API key. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("common.error");
       toast(message, "error");
     } finally {
       setLoading(false);
@@ -119,26 +111,26 @@ function CreateKeyDialog({
     try {
       await navigator.clipboard.writeText(createdKey);
       setCopied(true);
-      toast("Da copy!", "success");
+      toast(t("common.copied"), "success");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast("Khong the copy key", "error");
+      toast(t("dashboard.quickConvert.copyError"), "error");
     }
   }
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent>
-        <DialogTitle>Tao API Key</DialogTitle>
+        <DialogTitle>{t("apiKeys.createKey")}</DialogTitle>
         <DialogDescription>
-          Dat ten cho API key de de quan ly.
+          {t("apiKeys.createDesc")}
         </DialogDescription>
 
         <div className="mt-4 space-y-4">
           {!createdKey ? (
             <>
               <Input
-                label="Ten API Key"
+                label={t("apiKeys.keyName")}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="My Website, Blog Integration..."
@@ -148,25 +140,24 @@ function CreateKeyDialog({
               />
               <DialogFooter>
                 <Button variant="outline" onClick={() => onOpenChange(false)}>
-                  Huy
+                  {t("common.cancel")}
                 </Button>
                 <Button
                   onClick={handleCreate}
                   loading={loading}
                   disabled={!name.trim()}
                 >
-                  Tao
+                  {t("common.create")}
                 </Button>
               </DialogFooter>
             </>
           ) : (
             <>
-              {/* Show plaintext key */}
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-4">
                 <div className="mb-2 flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 text-amber-600" />
                   <p className="text-sm font-medium text-amber-800">
-                    Luu lai key nay — se khong hien thi lai
+                    {t("apiKeys.keyWarning")}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -176,19 +167,19 @@ function CreateKeyDialog({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-sm font-medium text-amber-700 hover:bg-amber-50 transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-surface px-3 py-1.5 text-sm font-medium text-amber-700 hover:bg-amber-50 transition-colors shrink-0"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )}
-                    {copied ? "Da copy" : "Copy"}
+                    {copied ? t("common.copied") : t("common.copy")}
                   </button>
                 </div>
               </div>
               <DialogFooter>
-                <Button onClick={handleClose}>Dong</Button>
+                <Button onClick={handleClose}>{t("common.close")}</Button>
               </DialogFooter>
             </>
           )}
@@ -213,23 +204,23 @@ function RevokeDialog({
   keyName: string;
   onConfirm: () => void;
 }) {
+  const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <DialogTitle>Thu hoi API Key</DialogTitle>
+        <DialogTitle>{t("apiKeys.revokeKey")}</DialogTitle>
         <DialogDescription>
-          Ban co chac chan muon thu hoi key &quot;{keyName}&quot;? Key se ngung
-          hoat dong ngay lap tuc va khong the phuc hoi.
+          {t("apiKeys.revokeConfirm")} &quot;{keyName}&quot;? {t("apiKeys.revokeDesc")}
         </DialogDescription>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Huy
+            {t("common.cancel")}
           </Button>
           <Button
             className="bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600"
             onClick={onConfirm}
           >
-            Thu hoi
+            {t("apiKeys.table.revoke")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -242,20 +233,21 @@ function RevokeDialog({
 /* ------------------------------------------------------------------ */
 
 function EmptyState({ onCreateClick }: { onCreateClick: () => void }) {
+  const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface px-6 py-16">
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-50">
         <Key className="h-8 w-8 text-blue-500" />
       </div>
-      <h3 className="mb-1 text-lg font-semibold text-slate-900">
-        Chua co API key nao
+      <h3 className="mb-1 text-lg font-semibold text-text">
+        {t("apiKeys.emptyTitle")}
       </h3>
-      <p className="mb-6 text-sm text-slate-500">
-        Tao API key de tich hop voi website hoac ung dung cua ban.
+      <p className="mb-6 text-sm text-text-muted">
+        {t("apiKeys.emptyDesc")}
       </p>
       <Button onClick={onCreateClick}>
         <Plus className="h-4 w-4" />
-        Tao API Key
+        {t("apiKeys.createKey")}
       </Button>
     </div>
   );
@@ -267,6 +259,7 @@ function EmptyState({ onCreateClick }: { onCreateClick: () => void }) {
 
 export default function ApiKeysPage() {
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [loading, setLoading] = useState(true);
@@ -279,12 +272,12 @@ export default function ApiKeysPage() {
       const data = await apiClient.get<ApiKey[]>("/api/api-keys");
       setKeys(data);
     } catch {
-      toast("Khong the tai danh sach API keys", "error");
+      toast(t("common.error"), "error");
       setKeys([]);
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, [toast, t]);
 
   useEffect(() => {
     fetchKeys();
@@ -299,12 +292,12 @@ export default function ApiKeysPage() {
           k.id === revokeTarget.id ? { ...k, status: "revoked" as const } : k,
         ),
       );
-      toast("API key da duoc thu hoi.", "success");
+      toast(t("apiKeys.table.revoked"), "success");
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the thu hoi API key. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("common.error");
       toast(message, "error");
     } finally {
       setRevokeTarget(null);
@@ -325,16 +318,16 @@ export default function ApiKeysPage() {
       {/* Header */}
       <div className="mb-6 flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">API Keys</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Quan ly API keys de tich hop voi ung dung cua ban.
+          <h1 className="text-2xl font-bold text-text">{t("apiKeys.title")}</h1>
+          <p className="mt-1 text-sm text-text-muted">
+            {t("apiKeys.subtitle")}
           </p>
         </div>
         <a
           href="/docs/api"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-hover transition-colors"
         >
           <ExternalLink className="h-4 w-4" />
           API Docs
@@ -345,14 +338,9 @@ export default function ApiKeysPage() {
       <Card className="mb-6">
         <CardContent className="flex items-center gap-3 py-3">
           <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" />
-          <div className="text-sm text-slate-700">
-            <span className="font-medium">API Usage: </span>
-            {Object.entries(PLAN_LIMITS).map(([plan, info], idx) => (
-              <span key={plan}>
-                {idx > 0 && " · "}
-                <span className="font-medium">{info.label}:</span> {info.limit}
-              </span>
-            ))}
+          <div className="text-sm text-text">
+            <span className="font-medium">{t("apiKeys.usageTitle")}: </span>
+            Free: {t("apiKeys.noApiAccess")} · Pro: 1,000 {t("apiKeys.requestsPerDay")} · Business: 10,000 {t("apiKeys.requestsPerDay")}
           </div>
         </CardContent>
       </Card>
@@ -361,14 +349,14 @@ export default function ApiKeysPage() {
       <div className="mb-6 flex justify-end">
         <Button onClick={() => setCreateOpen(true)}>
           <Plus className="h-4 w-4" />
-          Tao API Key
+          {t("apiKeys.createKey")}
         </Button>
       </div>
 
       {/* Keys list */}
       {loading ? (
         <Card className="overflow-hidden">
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-border">
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="flex items-center gap-4 px-6 py-4">
                 <Skeleton className="h-5 w-24" />
@@ -388,13 +376,13 @@ export default function ApiKeysPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Ten</TableHead>
-                <TableHead>Key</TableHead>
-                <TableHead>Ngay tao</TableHead>
-                <TableHead>Lan dung cuoi</TableHead>
-                <TableHead className="text-right">Requests hom nay</TableHead>
-                <TableHead>Trang thai</TableHead>
-                <TableHead className="text-right">Hanh dong</TableHead>
+                <TableHead>{t("apiKeys.table.name")}</TableHead>
+                <TableHead>{t("apiKeys.table.key")}</TableHead>
+                <TableHead>{t("apiKeys.table.created")}</TableHead>
+                <TableHead>{t("apiKeys.table.lastUsed")}</TableHead>
+                <TableHead className="text-right">{t("apiKeys.table.requestsToday")}</TableHead>
+                <TableHead>{t("apiKeys.table.status")}</TableHead>
+                <TableHead className="text-right">{t("apiKeys.table.actions")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -402,15 +390,15 @@ export default function ApiKeysPage() {
                 <TableRow key={apiKey.id}>
                   <TableCell className="font-medium">{apiKey.name}</TableCell>
                   <TableCell>
-                    <code className="rounded bg-slate-100 px-2 py-0.5 text-xs font-mono text-slate-700">
+                    <code className="rounded bg-surface-hover px-2 py-0.5 text-xs font-mono text-text">
                       {apiKey.key}
                     </code>
                   </TableCell>
-                  <TableCell className="text-slate-500">
+                  <TableCell className="text-text-muted">
                     {formatDate(apiKey.createdAt)}
                   </TableCell>
-                  <TableCell className="text-slate-500">
-                    {formatDate(apiKey.lastUsedAt)}
+                  <TableCell className="text-text-muted">
+                    {apiKey.lastUsedAt ? formatDate(apiKey.lastUsedAt) : t("apiKeys.table.never")}
                   </TableCell>
                   <TableCell className="text-right">
                     {apiKey.requestsToday.toLocaleString()}
@@ -421,7 +409,7 @@ export default function ApiKeysPage() {
                         apiKey.status === "active" ? "success" : "error"
                       }
                     >
-                      {apiKey.status === "active" ? "Active" : "Revoked"}
+                      {apiKey.status === "active" ? t("common.active") : t("apiKeys.table.revoked")}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
@@ -433,7 +421,7 @@ export default function ApiKeysPage() {
                         onClick={() => setRevokeTarget(apiKey)}
                       >
                         <Trash2 className="h-4 w-4" />
-                        Thu hoi
+                        {t("apiKeys.table.revoke")}
                       </Button>
                     )}
                   </TableCell>

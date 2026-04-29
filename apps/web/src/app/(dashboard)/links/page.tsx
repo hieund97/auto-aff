@@ -24,6 +24,7 @@ import { LinkTable, type LinkItem } from "@/components/dashboard/link-table";
 import { useToast } from "@/components/ui/toast";
 import { apiClient, ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -83,6 +84,7 @@ function NewLinkDialog({
   onSuccess: () => void;
 }) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ConvertResponse | null>(null);
@@ -108,12 +110,12 @@ function NewLinkDialog({
         url: trimmed,
       });
       setResult(data);
-      toast("Link da duoc tao thanh cong!", "success");
+      toast(t("dashboard.quickConvert.success"), "success");
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the chuyen doi link. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("dashboard.quickConvert.convertError");
       toast(message, "error");
     } finally {
       setLoading(false);
@@ -125,19 +127,19 @@ function NewLinkDialog({
     try {
       await navigator.clipboard.writeText(toShortUrl(result.shortCode));
       setCopied(true);
-      toast("Da copy!", "success");
+      toast(t("common.copied"), "success");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast("Khong the copy link", "error");
+      toast(t("dashboard.quickConvert.copyError"), "error");
     }
   }
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent>
-        <DialogTitle>Tao link moi</DialogTitle>
+        <DialogTitle>{t("links.newLinkTitle")}</DialogTitle>
         <DialogDescription>
-          Dan link san pham vao day de tao affiliate link.
+          {t("links.newLinkDesc")}
         </DialogDescription>
 
         <div className="mt-4 space-y-4">
@@ -146,9 +148,9 @@ function NewLinkDialog({
               <div className="space-y-1.5">
                 <label
                   htmlFor="new-link-url"
-                  className="block text-sm font-medium text-slate-900"
+                  className="block text-sm font-medium text-text"
                 >
-                  URL san pham
+                  {t("links.productUrl")}
                 </label>
                 <input
                   id="new-link-url"
@@ -156,7 +158,7 @@ function NewLinkDialog({
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   placeholder="https://shopee.vn/product/..."
-                  className="flex h-10 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1"
+                  className="flex h-10 w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-faint focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1"
                   onKeyDown={(e) => {
                     if (e.key === "Enter") handleConvert();
                   }}
@@ -167,14 +169,14 @@ function NewLinkDialog({
                   variant="outline"
                   onClick={() => onOpenChange(false)}
                 >
-                  Huy
+                  {t("common.cancel")}
                 </Button>
                 <Button
                   onClick={handleConvert}
                   loading={loading}
                   disabled={!url.trim()}
                 >
-                  Chuyen doi
+                  {t("dashboard.quickConvert.convert")}
                 </Button>
               </DialogFooter>
             </>
@@ -182,7 +184,7 @@ function NewLinkDialog({
             <>
               <div className="rounded-lg border border-green-200 bg-green-50 p-4">
                 <p className="text-xs font-medium text-green-700 mb-1">
-                  Link da duoc tao thanh cong!
+                  {t("dashboard.quickConvert.success")}
                 </p>
                 <div className="flex items-center justify-between gap-3">
                   <p className="truncate text-sm font-semibold text-green-900">
@@ -191,19 +193,19 @@ function NewLinkDialog({
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-green-300 bg-white px-3 py-1.5 text-sm font-medium text-green-700 hover:bg-green-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-green-300 bg-surface px-3 py-1.5 text-sm font-medium text-green-700 hover:bg-green-50 transition-colors"
                   >
                     {copied ? (
                       <Check className="h-3.5 w-3.5" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )}
-                    {copied ? "Da copy" : "Copy"}
+                    {copied ? t("common.copied") : t("common.copy")}
                   </button>
                 </div>
               </div>
               <DialogFooter>
-                <Button onClick={handleClose}>Dong</Button>
+                <Button onClick={handleClose}>{t("common.close")}</Button>
               </DialogFooter>
             </>
           )}
@@ -227,6 +229,7 @@ function BulkImportDialog({
   onSuccess: () => void;
 }) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [urls, setUrls] = useState("");
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<BulkResult[]>([]);
@@ -259,14 +262,16 @@ function BulkImportDialog({
       const successes = data.filter((r) => r.shortCode).length;
       const errors = data.filter((r) => r.error).length;
       toast(
-        `Da chuyen doi ${successes} link${errors > 0 ? `, ${errors} loi` : ""}`,
+        errors > 0
+          ? t("links.convertedWithErrors", { success: String(successes), errors: String(errors) })
+          : t("links.converted", { success: String(successes) }),
         errors > 0 ? "info" : "success",
       );
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the chuyen doi links. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("dashboard.quickConvert.convertError");
       toast(message, "error");
     } finally {
       setLoading(false);
@@ -277,19 +282,19 @@ function BulkImportDialog({
     try {
       await navigator.clipboard.writeText(shortUrl);
       setCopiedIdx(idx);
-      toast("Da copy!", "success");
+      toast(t("common.copied"), "success");
       setTimeout(() => setCopiedIdx(null), 2000);
     } catch {
-      toast("Khong the copy link", "error");
+      toast(t("dashboard.quickConvert.copyError"), "error");
     }
   }
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="max-w-2xl">
-        <DialogTitle>Bulk Import</DialogTitle>
+        <DialogTitle>{t("links.bulkTitle")}</DialogTitle>
         <DialogDescription>
-          Dan nhieu URL (moi dong mot link) de chuyen doi hang loat.
+          {t("links.bulkDesc")}
         </DialogDescription>
 
         <div className="mt-4 space-y-4">
@@ -298,7 +303,7 @@ function BulkImportDialog({
               <div className="space-y-1.5">
                 <label
                   htmlFor="bulk-urls"
-                  className="block text-sm font-medium text-slate-900"
+                  className="block text-sm font-medium text-text"
                 >
                   URLs
                 </label>
@@ -308,51 +313,51 @@ function BulkImportDialog({
                   onChange={(e) => setUrls(e.target.value)}
                   placeholder={"https://shopee.vn/product/1\nhttps://shopee.vn/product/2\nhttps://shopee.vn/product/3"}
                   rows={6}
-                  className="flex w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1 resize-none"
+                  className="flex w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-text placeholder:text-text-faint focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 resize-none"
                 />
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-text-muted">
                   {urls.split("\n").filter((l) => l.trim()).length} URL(s)
                 </p>
               </div>
               <DialogFooter>
                 <Button variant="outline" onClick={() => onOpenChange(false)}>
-                  Huy
+                  {t("common.cancel")}
                 </Button>
                 <Button
                   onClick={handleConvertAll}
                   loading={loading}
                   disabled={!urls.trim()}
                 >
-                  Chuyen doi tat ca
+                  {t("links.convertAll")}
                 </Button>
               </DialogFooter>
             </>
           ) : (
             <>
-              <div className="max-h-64 overflow-auto rounded-lg border border-slate-200">
+              <div className="max-h-64 overflow-auto rounded-lg border border-border">
                 <table className="w-full text-sm">
-                  <thead className="sticky top-0 bg-slate-50 border-b border-slate-200">
+                  <thead className="sticky top-0 bg-surface-hover border-b border-border">
                     <tr>
-                      <th className="px-3 py-2 text-left text-xs font-medium uppercase text-slate-500">
-                        URL goc
+                      <th className="px-3 py-2 text-left text-xs font-medium uppercase text-text-muted">
+                        {t("links.originalUrl")}
                       </th>
-                      <th className="px-3 py-2 text-left text-xs font-medium uppercase text-slate-500">
-                        Ket qua
+                      <th className="px-3 py-2 text-left text-xs font-medium uppercase text-text-muted">
+                        {t("links.result")}
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-border">
                     {results.map((r, i) => (
                       <tr key={i}>
                         <td className="px-3 py-2">
-                          <span className="truncate block max-w-[200px] text-slate-600">
+                          <span className="truncate block max-w-[200px] text-text-muted">
                             {r.url}
                           </span>
                         </td>
                         <td className="px-3 py-2">
                           {r.shortCode ? (
                             <div className="flex items-center gap-1.5">
-                              <span className="text-blue-600 truncate max-w-[160px]">
+                              <span className="text-primary truncate max-w-[160px]">
                                 {toShortUrl(r.shortCode)}
                               </span>
                               <button
@@ -360,7 +365,7 @@ function BulkImportDialog({
                                 onClick={() =>
                                   handleCopyResult(toShortUrl(r.shortCode!), i)
                                 }
-                                className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                                className="rounded p-1 text-text-faint hover:bg-surface-hover hover:text-text transition-colors"
                               >
                                 {copiedIdx === i ? (
                                   <Check className="h-3.5 w-3.5 text-green-600" />
@@ -371,7 +376,7 @@ function BulkImportDialog({
                             </div>
                           ) : (
                             <span className="text-red-500 text-xs">
-                              {r.error ?? "Loi khong xac dinh"}
+                              {r.error ?? t("links.unknownError")}
                             </span>
                           )}
                         </td>
@@ -381,7 +386,7 @@ function BulkImportDialog({
                 </table>
               </div>
               <DialogFooter>
-                <Button onClick={handleClose}>Dong</Button>
+                <Button onClick={handleClose}>{t("common.close")}</Button>
               </DialogFooter>
             </>
           )}
@@ -396,20 +401,21 @@ function BulkImportDialog({
 /* ------------------------------------------------------------------ */
 
 function EmptyState({ onCreateClick }: { onCreateClick: () => void }) {
+  const { t } = useTranslation();
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-surface px-6 py-16">
       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 mb-4">
         <ExternalLink className="h-8 w-8 text-blue-500" />
       </div>
-      <h3 className="text-lg font-semibold text-slate-900 mb-1">
-        Chua co link nao
+      <h3 className="text-lg font-semibold text-text mb-1">
+        {t("links.emptyTitle")}
       </h3>
-      <p className="text-sm text-slate-500 mb-6">
-        Tao link dau tien de bat dau kiem hoa hong!
+      <p className="text-sm text-text-muted mb-6">
+        {t("links.emptyDesc")}
       </p>
       <Button onClick={onCreateClick}>
         <Plus className="h-4 w-4" />
-        Tao link dau tien
+        {t("links.createFirst")}
       </Button>
     </div>
   );
@@ -421,6 +427,7 @@ function EmptyState({ onCreateClick }: { onCreateClick: () => void }) {
 
 export default function LinksPage() {
   const { toast } = useToast();
+  const { t } = useTranslation();
 
   // State
   const [links, setLinks] = useState<LinkItem[]>([]);
@@ -461,13 +468,13 @@ export default function LinksPage() {
       setLinks(data.data);
       setTotal(data.total);
     } catch {
-      toast("Khong the tai danh sach links", "error");
+      toast(t("common.error"), "error");
       setLinks([]);
       setTotal(0);
     } finally {
       setLoading(false);
     }
-  }, [page, platform, debouncedSearch, toast]);
+  }, [page, platform, debouncedSearch, toast, t]);
 
   useEffect(() => {
     fetchLinks();
@@ -485,9 +492,9 @@ export default function LinksPage() {
       setLinks((prev) =>
         prev.map((l) => (l.id === id ? { ...l, active } : l)),
       );
-      toast(active ? "Link da duoc bat" : "Link da duoc tat", "success");
+      toast(active ? t("links.linkEnabled") : t("links.linkDisabled"), "success");
     } catch {
-      toast("Khong the cap nhat trang thai link", "error");
+      toast(t("common.error"), "error");
     }
   }
 
@@ -496,9 +503,9 @@ export default function LinksPage() {
       await apiClient.delete(`/api/links/${id}`);
       setLinks((prev) => prev.filter((l) => l.id !== id));
       setTotal((prev) => prev - 1);
-      toast("Link da duoc xoa", "success");
+      toast(t("links.linkDeleted"), "success");
     } catch {
-      toast("Khong the xoa link", "error");
+      toast(t("common.error"), "error");
     }
   }
 
@@ -515,9 +522,9 @@ export default function LinksPage() {
     <main className="mx-auto max-w-7xl px-6 py-8">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Links</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Quan ly tat ca affiliate links cua ban.
+        <h1 className="text-2xl font-bold text-text">{t("links.title")}</h1>
+        <p className="mt-1 text-sm text-text-muted">
+          {t("links.subtitle")}
         </p>
       </div>
 
@@ -527,18 +534,18 @@ export default function LinksPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           {/* Search */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-faint" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tim kiem link..."
-              className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-1 sm:w-64"
+              placeholder={t("links.searchPlaceholder")}
+              className="h-10 w-full rounded-lg border border-border bg-surface pl-9 pr-3 text-sm text-text placeholder:text-text-faint focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-1 sm:w-64"
             />
           </div>
 
           {/* Platform filter tabs */}
-          <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
+          <div className="inline-flex rounded-lg border border-border bg-surface p-0.5">
             {PLATFORMS.map((p) => (
               <button
                 key={p}
@@ -547,8 +554,8 @@ export default function LinksPage() {
                 className={cn(
                   "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                   platform === p
-                    ? "bg-blue-600 text-white"
-                    : "text-slate-600 hover:text-slate-900",
+                    ? "bg-primary text-white"
+                    : "text-text-muted hover:text-text",
                 )}
               >
                 {PLATFORM_LABELS[p]}
@@ -565,11 +572,11 @@ export default function LinksPage() {
             onClick={() => setBulkImportOpen(true)}
           >
             <Upload className="h-4 w-4" />
-            Bulk Import
+            {t("links.bulkImport")}
           </Button>
           <Button size="sm" onClick={() => setNewLinkOpen(true)}>
             <Plus className="h-4 w-4" />
-            New Link
+            {t("links.newLink")}
           </Button>
         </div>
       </div>
@@ -588,9 +595,9 @@ export default function LinksPage() {
 
           {/* Pagination */}
           {!loading && total > 0 && (
-            <div className="flex items-center justify-between border-t border-slate-200 px-4 py-3">
-              <p className="text-sm text-slate-500">
-                Showing {showFrom}-{showTo} of {total} links
+            <div className="flex items-center justify-between border-t border-border px-4 py-3">
+              <p className="text-sm text-text-muted">
+                {t("common.showing", { from: showFrom, to: showTo, total })}
               </p>
               <div className="flex items-center gap-1">
                 <Button
@@ -600,7 +607,7 @@ export default function LinksPage() {
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                 >
                   <ChevronLeft className="h-4 w-4" />
-                  Prev
+                  {t("common.prev")}
                 </Button>
                 <Button
                   variant="outline"
@@ -608,7 +615,7 @@ export default function LinksPage() {
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => p + 1)}
                 >
-                  Next
+                  {t("common.next")}
                   <ChevronRight className="h-4 w-4" />
                 </Button>
               </div>
@@ -618,8 +625,8 @@ export default function LinksPage() {
           {/* No results for search/filter */}
           {!loading && links.length === 0 && (debouncedSearch || platform !== "all") && (
             <div className="flex items-center justify-center px-6 py-12">
-              <p className="text-sm text-slate-400">
-                Khong tim thay link nao phu hop.
+              <p className="text-sm text-text-faint">
+                {t("links.noMatch")}
               </p>
             </div>
           )}

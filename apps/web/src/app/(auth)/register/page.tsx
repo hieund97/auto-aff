@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/components/shared/auth-provider";
 import { apiClient, ApiError } from "@/lib/api";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 import type { AuthUser } from "@/lib/auth";
 
 interface RegisterResponse {
@@ -19,6 +20,7 @@ interface RegisterResponse {
 export default function RegisterPage() {
   const router = useRouter();
   const { login } = useAuth();
+  const { t } = useTranslation();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -32,7 +34,7 @@ export default function RegisterPage() {
     setError("");
 
     if (password.length < 8) {
-      setError("Mat khau phai co it nhat 8 ky tu.");
+      setError(t("auth.passwordMin"));
       return;
     }
 
@@ -58,12 +60,12 @@ export default function RegisterPage() {
       if (err instanceof ApiError) {
         try {
           const body = JSON.parse(err.body);
-          setError(body.message ?? "Khong the tao tai khoan. Vui long thu lai.");
+          setError(body.message ?? t("auth.registerError"));
         } catch {
-          setError("Khong the tao tai khoan. Vui long thu lai.");
+          setError(t("auth.registerError"));
         }
       } else {
-        setError("Khong the ket noi den server. Vui long thu lai.");
+        setError(t("auth.networkError"));
       }
     } finally {
       setLoading(false);
@@ -71,16 +73,16 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-0 text-2xl font-bold">
-            <span className="text-slate-900">Auto</span>
+            <span className="text-text">Auto</span>
             <span className="text-blue-600">Aff</span>
           </Link>
-          <p className="mt-2 text-sm text-slate-500">
-            Tao tai khoan mien phi
+          <p className="mt-2 text-sm text-text-muted">
+            {t("auth.registerTitle")}
           </p>
         </div>
 
@@ -90,7 +92,7 @@ export default function RegisterPage() {
               {/* Name */}
               <div className="relative">
                 <Input
-                  label="Ho va ten"
+                  label={t("auth.name")}
                   type="text"
                   placeholder="Nguyen Van A"
                   value={name}
@@ -98,13 +100,13 @@ export default function RegisterPage() {
                   required
                   autoComplete="name"
                 />
-                <User className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-slate-400" />
+                <User className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-text-faint" />
               </div>
 
               {/* Email */}
               <div className="relative">
                 <Input
-                  label="Email"
+                  label={t("auth.email")}
                   type="email"
                   placeholder="you@example.com"
                   value={email}
@@ -112,13 +114,13 @@ export default function RegisterPage() {
                   required
                   autoComplete="email"
                 />
-                <Mail className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-slate-400" />
+                <Mail className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-text-faint" />
               </div>
 
               {/* Password */}
               <div className="relative">
                 <Input
-                  label="Mat khau"
+                  label={t("auth.password")}
                   type={showPassword ? "text" : "password"}
                   placeholder="It nhat 8 ky tu"
                   value={password}
@@ -130,8 +132,8 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-[38px] text-slate-400 hover:text-slate-600 transition-colors"
-                  aria-label={showPassword ? "An mat khau" : "Hien mat khau"}
+                  className="absolute right-3 top-[38px] text-text-faint hover:text-text-muted transition-colors"
+                  aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -155,20 +157,20 @@ export default function RegisterPage() {
                 className="w-full"
                 size="lg"
               >
-                Tao tai khoan
+                {t("auth.createAccount")}
               </Button>
             </form>
           </CardContent>
         </Card>
 
         {/* Login link */}
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Da co tai khoan?{" "}
+        <p className="mt-6 text-center text-sm text-text-muted">
+          {t("auth.hasAccount")}{" "}
           <Link
             href="/login"
-            className="font-medium text-blue-600 hover:text-blue-700 transition-colors"
+            className="font-medium text-primary hover:text-primary-hover transition-colors"
           >
-            Dang nhap
+            {t("auth.login")}
           </Link>
         </p>
       </div>

@@ -23,9 +23,9 @@ export default function DashboardLayout({
   // Show loading skeleton while auth state resolves
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#fafafa]">
+      <div className="min-h-screen bg-background">
         {/* Nav skeleton */}
-        <div className="sticky top-0 z-50 border-b border-slate-200 bg-white">
+        <div className="sticky top-0 z-50 border-b border-border bg-surface">
           <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
             <Skeleton className="h-6 w-24" />
             <div className="flex gap-6">
@@ -58,7 +58,7 @@ export default function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa]">
+    <div className="min-h-screen bg-background">
       <DashboardNav />
       {children}
     </div>

@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiClient } from "@/lib/api";
 import { formatCurrency, formatNumber, cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -37,52 +38,53 @@ interface StatCardDef {
   iconBg: string;
 }
 
-const cards: StatCardDef[] = [
-  {
-    title: "Total Clicks",
-    key: "totalClicks",
-    changeKey: "clicksChange",
-    icon: MousePointer,
-    format: formatNumber,
-    iconColor: "text-blue-600",
-    iconBg: "bg-blue-50",
-  },
-  {
-    title: "Conversions",
-    key: "conversions",
-    changeKey: "conversionsChange",
-    icon: ShoppingCart,
-    format: formatNumber,
-    iconColor: "text-green-600",
-    iconBg: "bg-green-50",
-  },
-  {
-    title: "Revenue",
-    key: "revenue",
-    changeKey: "revenueChange",
-    icon: DollarSign,
-    format: formatCurrency,
-    iconColor: "text-amber-600",
-    iconBg: "bg-amber-50",
-  },
-  {
-    title: "Active Links",
-    key: "activeLinks",
-    changeKey: "activeLinksChange",
-    icon: LinkIcon,
-    format: formatNumber,
-    iconColor: "text-purple-600",
-    iconBg: "bg-purple-50",
-  },
-];
-
 /* ------------------------------------------------------------------ */
 /*  Component                                                          */
 /* ------------------------------------------------------------------ */
 
 export function StatCards() {
+  const { t } = useTranslation();
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const cards: StatCardDef[] = [
+    {
+      title: t("dashboard.stats.totalClicks"),
+      key: "totalClicks",
+      changeKey: "clicksChange",
+      icon: MousePointer,
+      format: formatNumber,
+      iconColor: "text-blue-600",
+      iconBg: "bg-blue-50",
+    },
+    {
+      title: t("dashboard.stats.conversions"),
+      key: "conversions",
+      changeKey: "conversionsChange",
+      icon: ShoppingCart,
+      format: formatNumber,
+      iconColor: "text-green-600",
+      iconBg: "bg-green-50",
+    },
+    {
+      title: t("dashboard.stats.revenue"),
+      key: "revenue",
+      changeKey: "revenueChange",
+      icon: DollarSign,
+      format: formatCurrency,
+      iconColor: "text-amber-600",
+      iconBg: "bg-amber-50",
+    },
+    {
+      title: t("dashboard.stats.activeLinks"),
+      key: "activeLinks",
+      changeKey: "activeLinksChange",
+      icon: LinkIcon,
+      format: formatNumber,
+      iconColor: "text-purple-600",
+      iconBg: "bg-purple-50",
+    },
+  ];
 
   useEffect(() => {
     apiClient
@@ -127,7 +129,7 @@ export function StatCards() {
         return (
           <Card key={card.key} className="p-6">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-slate-500">{card.title}</p>
+              <p className="text-sm font-medium text-text-muted">{card.title}</p>
               <div
                 className={cn(
                   "flex h-10 w-10 items-center justify-center rounded-lg",
@@ -137,7 +139,7 @@ export function StatCards() {
                 <Icon className={cn("h-5 w-5", card.iconColor)} />
               </div>
             </div>
-            <p className="mt-3 text-2xl font-bold text-slate-900">
+            <p className="mt-3 text-2xl font-bold text-text">
               {card.format(value)}
             </p>
             {change !== undefined && (
@@ -148,7 +150,7 @@ export function StatCards() {
                 )}
               >
                 {change >= 0 ? "+" : ""}
-                {change}% so voi thang truoc
+                {change}% {t("dashboard.stats.vsLastMonth")}
               </p>
             )}
           </Card>

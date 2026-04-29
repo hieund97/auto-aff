@@ -7,8 +7,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { apiClient, ApiError } from "@/lib/api";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 export default function ForgotPasswordPage() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -26,12 +28,12 @@ export default function ForgotPasswordPage() {
       if (err instanceof ApiError) {
         try {
           const body = JSON.parse(err.body);
-          setError(body.message ?? "Khong the gui email. Vui long thu lai.");
+          setError(body.message ?? t("auth.networkError"));
         } catch {
-          setError("Khong the gui email. Vui long thu lai.");
+          setError(t("auth.networkError"));
         }
       } else {
-        setError("Khong the ket noi den server. Vui long thu lai.");
+        setError(t("auth.networkError"));
       }
     } finally {
       setLoading(false);
@@ -39,16 +41,16 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#fafafa] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-flex items-center gap-0 text-2xl font-bold">
-            <span className="text-slate-900">Auto</span>
+            <span className="text-text">Auto</span>
             <span className="text-blue-600">Aff</span>
           </Link>
-          <p className="mt-2 text-sm text-slate-500">
-            Dat lai mat khau
+          <p className="mt-2 text-sm text-text-muted">
+            {t("auth.forgotPasswordTitle")}
           </p>
         </div>
 
@@ -60,31 +62,31 @@ export default function ForgotPasswordPage() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-50">
                   <CheckCircle className="h-6 w-6 text-green-500" />
                 </div>
-                <h2 className="text-lg font-semibold text-slate-900">
-                  Email da duoc gui
+                <h2 className="text-lg font-semibold text-text">
+                  {t("auth.resetEmailSent")}
                 </h2>
-                <p className="mt-2 text-sm text-slate-500">
-                  Email da duoc gui. Vui long kiem tra hop thu.
+                <p className="mt-2 text-sm text-text-muted">
+                  {t("auth.resetEmailSentDesc")}
                 </p>
                 <Link
                   href="/login"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary-hover transition-colors"
                 >
                   <ArrowLeft className="h-4 w-4" />
-                  Quay lai dang nhap
+                  {t("auth.backToLogin")}
                 </Link>
               </div>
             ) : (
               /* Form */
               <form onSubmit={handleSubmit} className="space-y-4">
-                <p className="text-sm text-slate-500">
-                  Nhap email cua ban va chung toi se gui link dat lai mat khau.
+                <p className="text-sm text-text-muted">
+                  {t("auth.forgotPasswordDesc")}
                 </p>
 
                 {/* Email */}
                 <div className="relative">
                   <Input
-                    label="Email"
+                    label={t("auth.email")}
                     type="email"
                     placeholder="you@example.com"
                     value={email}
@@ -92,7 +94,7 @@ export default function ForgotPasswordPage() {
                     required
                     autoComplete="email"
                   />
-                  <Mail className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-slate-400" />
+                  <Mail className="pointer-events-none absolute right-3 top-[38px] h-4 w-4 text-text-faint" />
                 </div>
 
                 {/* Error */}
@@ -109,7 +111,7 @@ export default function ForgotPasswordPage() {
                   className="w-full"
                   size="lg"
                 >
-                  Gui link dat lai mat khau
+                  {t("auth.sendResetLink")}
                 </Button>
               </form>
             )}
@@ -121,10 +123,10 @@ export default function ForgotPasswordPage() {
           <p className="mt-6 text-center">
             <Link
               href="/login"
-              className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-slate-700 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-text-muted hover:text-text transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
-              Quay lai dang nhap
+              {t("auth.backToLogin")}
             </Link>
           </p>
         )}

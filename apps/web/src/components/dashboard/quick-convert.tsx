@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { apiClient, ApiError } from "@/lib/api";
 import { useToast } from "@/components/ui/toast";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 interface ConvertResponse {
   id: string;
@@ -16,6 +17,7 @@ interface ConvertResponse {
 
 export function QuickConvert() {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<ConvertResponse | null>(null);
@@ -38,8 +40,8 @@ export function QuickConvert() {
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the chuyen doi link. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("dashboard.quickConvert.convertError");
       toast(message, "error");
     } finally {
       setLoading(false);
@@ -51,10 +53,10 @@ export function QuickConvert() {
     try {
       await navigator.clipboard.writeText(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/r/${result.shortCode}`);
       setCopied(true);
-      toast("Da copy link!", "success");
+      toast(t("common.copied"), "success");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast("Khong the copy link", "error");
+      toast(t("dashboard.quickConvert.copyError"), "error");
     }
   }
 
@@ -62,13 +64,13 @@ export function QuickConvert() {
     <Card className="overflow-hidden">
       <form onSubmit={handleSubmit} className="flex items-center gap-0">
         <div className="flex flex-1 items-center gap-3 px-4 py-3">
-          <LinkIcon className="h-5 w-5 shrink-0 text-slate-400" />
+          <LinkIcon className="h-5 w-5 shrink-0 text-text-faint" />
           <input
             type="url"
             value={url}
             onChange={(e) => setUrl(e.target.value)}
-            placeholder="Dan link Shopee vao day..."
-            className="flex-1 bg-transparent text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+            placeholder={t("dashboard.quickConvert.placeholder")}
+            className="flex-1 bg-transparent text-sm text-text placeholder:text-text-faint focus:outline-none"
           />
         </div>
         <Button
@@ -76,7 +78,7 @@ export function QuickConvert() {
           loading={loading}
           className="m-2 shrink-0 rounded-lg"
         >
-          Chuyen doi
+          {t("dashboard.quickConvert.convert")}
         </Button>
       </form>
 
@@ -85,7 +87,7 @@ export function QuickConvert() {
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0 flex-1">
               <p className="text-xs font-medium text-green-700">
-                Link da duoc tao thanh cong!
+                {t("dashboard.quickConvert.success")}
               </p>
               <p className="mt-0.5 truncate text-sm font-semibold text-green-900">
                 {`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/r/${result.shortCode}`}
@@ -103,7 +105,7 @@ export function QuickConvert() {
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
-              {copied ? "Da copy" : "Copy"}
+              {copied ? t("common.copied") : t("common.copy")}
             </Button>
           </div>
         </div>

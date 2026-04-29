@@ -15,6 +15,7 @@ import { Card, CardHeader, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { apiClient } from "@/lib/api";
 import { formatCurrency, cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -28,12 +29,6 @@ interface ChartDataPoint {
 
 type Range = "7d" | "30d" | "90d";
 
-const ranges: { label: string; value: Range }[] = [
-  { label: "7 ngay", value: "7d" },
-  { label: "30 ngay", value: "30d" },
-  { label: "90 ngay", value: "90d" },
-];
-
 /* ------------------------------------------------------------------ */
 /*  Custom Tooltip                                                     */
 /* ------------------------------------------------------------------ */
@@ -46,9 +41,9 @@ function ChartTooltip({
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="text-sm font-semibold text-blue-600">
+    <div className="rounded-lg border border-border bg-surface px-3 py-2 shadow-lg">
+      <p className="text-xs font-medium text-text-muted">{label}</p>
+      <p className="text-sm font-semibold text-primary">
         {payload[0]?.value?.toLocaleString() ?? 0} clicks
       </p>
       {payload[1] && (
@@ -65,9 +60,16 @@ function ChartTooltip({
 /* ------------------------------------------------------------------ */
 
 export function AnalyticsChart() {
+  const { t } = useTranslation();
   const [range, setRange] = useState<Range>("30d");
   const [data, setData] = useState<ChartDataPoint[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const ranges: { label: string; value: Range }[] = [
+    { label: t("dashboard.chart.7d"), value: "7d" },
+    { label: t("dashboard.chart.30d"), value: "30d" },
+    { label: t("dashboard.chart.90d"), value: "90d" },
+  ];
 
   useEffect(() => {
     setLoading(true);
@@ -82,10 +84,10 @@ export function AnalyticsChart() {
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900">
-            Clicks & Revenue
+          <h3 className="text-sm font-semibold text-text">
+            {t("dashboard.chart.title")}
           </h3>
-          <div className="flex gap-1 rounded-lg bg-slate-100 p-0.5">
+          <div className="flex gap-1 rounded-lg bg-surface-hover p-0.5">
             {ranges.map((r) => (
               <button
                 key={r.value}
@@ -94,8 +96,8 @@ export function AnalyticsChart() {
                 className={cn(
                   "rounded-md px-3 py-1 text-xs font-medium transition-colors",
                   range === r.value
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-500 hover:text-slate-900",
+                    ? "bg-surface text-text shadow-sm"
+                    : "text-text-muted hover:text-text",
                 )}
               >
                 {r.label}
@@ -111,8 +113,8 @@ export function AnalyticsChart() {
           </div>
         ) : data.length === 0 ? (
           <div className="flex h-[300px] items-center justify-center">
-            <p className="text-sm text-slate-400">
-              Chua co du lieu. Hay tao link va chia se!
+            <p className="text-sm text-text-faint">
+              {t("dashboard.chart.noData")}
             </p>
           </div>
         ) : (

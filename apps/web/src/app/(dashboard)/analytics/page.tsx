@@ -24,6 +24,7 @@ import {
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { apiClient } from "@/lib/api";
 import { formatCurrency, formatNumber, cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Types                                                              */
@@ -50,12 +51,6 @@ interface TopLinkEntry {
 
 type Range = "7d" | "30d" | "90d";
 
-const ranges: { label: string; value: Range }[] = [
-  { label: "7 ngay", value: "7d" },
-  { label: "30 ngay", value: "30d" },
-  { label: "90 ngay", value: "90d" },
-];
-
 /* ------------------------------------------------------------------ */
 /*  Custom Tooltip                                                     */
 /* ------------------------------------------------------------------ */
@@ -68,9 +63,9 @@ function ChartTooltip({
   if (!active || !payload?.length) return null;
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-lg">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="text-sm font-semibold text-blue-600">
+    <div className="rounded-lg border border-border bg-surface px-3 py-2 shadow-lg">
+      <p className="text-xs font-medium text-text-muted">{label}</p>
+      <p className="text-sm font-semibold text-primary">
         {payload[0]?.value?.toLocaleString() ?? 0} clicks
       </p>
       {payload[1] && (
@@ -87,7 +82,14 @@ function ChartTooltip({
 /* ------------------------------------------------------------------ */
 
 export default function AnalyticsPage() {
+  const { t } = useTranslation();
   const [range, setRange] = useState<Range>("30d");
+
+  const ranges: { label: string; value: Range }[] = [
+    { label: t("dashboard.chart.7d"), value: "7d" },
+    { label: t("dashboard.chart.30d"), value: "30d" },
+    { label: t("dashboard.chart.90d"), value: "90d" },
+  ];
 
   // Chart data
   const [chartData, setChartData] = useState<ChartDataPoint[]>([]);
@@ -135,9 +137,9 @@ export default function AnalyticsPage() {
     <main className="mx-auto max-w-7xl px-6 py-8">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Analytics</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Theo doi hieu suat clicks va doanh thu cua ban.
+        <h1 className="text-2xl font-bold text-text">{t("analytics.title")}</h1>
+        <p className="mt-1 text-sm text-text-muted">
+          {t("analytics.subtitle")}
         </p>
       </div>
 
@@ -146,12 +148,12 @@ export default function AnalyticsPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Calendar className="h-5 w-5 text-slate-700" />
-              <h2 className="text-base font-semibold text-slate-900">
-                Clicks & Revenue
+              <Calendar className="h-5 w-5 text-text" />
+              <h2 className="text-base font-semibold text-text">
+                {t("dashboard.chart.title")}
               </h2>
             </div>
-            <div className="flex gap-1 rounded-lg bg-slate-100 p-0.5">
+            <div className="flex gap-1 rounded-lg bg-surface-hover p-0.5">
               {ranges.map((r) => (
                 <button
                   key={r.value}
@@ -160,8 +162,8 @@ export default function AnalyticsPage() {
                   className={cn(
                     "rounded-md px-3 py-1 text-xs font-medium transition-colors",
                     range === r.value
-                      ? "bg-white text-slate-900 shadow-sm"
-                      : "text-slate-500 hover:text-slate-900",
+                      ? "bg-surface text-text shadow-sm"
+                      : "text-text-muted hover:text-text",
                   )}
                 >
                   {r.label}
@@ -175,9 +177,9 @@ export default function AnalyticsPage() {
             <Skeleton className="h-[400px] w-full" />
           ) : chartData.length === 0 ? (
             <div className="flex h-[400px] flex-col items-center justify-center">
-              <TrendingUp className="mb-3 h-10 w-10 text-slate-300" />
-              <p className="text-sm text-slate-400">
-                Chua co du lieu. Hay tao link va chia se!
+              <TrendingUp className="mb-3 h-10 w-10 text-text-faint" />
+              <p className="text-sm text-text-faint">
+                {t("dashboard.chart.noData")}
               </p>
             </div>
           ) : (
@@ -247,15 +249,15 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Globe className="h-5 w-5 text-slate-700" />
-              <h2 className="text-base font-semibold text-slate-900">
-                Geo Breakdown
+              <Globe className="h-5 w-5 text-text" />
+              <h2 className="text-base font-semibold text-text">
+                {t("analytics.geoBreakdown")}
               </h2>
             </div>
           </CardHeader>
           <CardContent className="p-0">
             {geoLoading ? (
-              <div className="space-y-0 divide-y divide-slate-100">
+              <div className="space-y-0 divide-y divide-border">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <div key={i} className="flex items-center gap-3 px-6 py-3">
                     <Skeleton className="h-4 w-20" />
@@ -267,16 +269,16 @@ export default function AnalyticsPage() {
               </div>
             ) : geoData.length === 0 ? (
               <div className="flex items-center justify-center px-6 py-12">
-                <p className="text-sm text-slate-400">
-                  Chua co du lieu dia ly.
+                <p className="text-sm text-text-faint">
+                  {t("analytics.noGeoData")}
                 </p>
               </div>
             ) : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Quoc gia</TableHead>
-                    <TableHead className="text-right">Clicks</TableHead>
+                    <TableHead>{t("analytics.country")}</TableHead>
+                    <TableHead className="text-right">{t("dashboard.chart.clicks")}</TableHead>
                     <TableHead className="text-right">%</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -289,7 +291,7 @@ export default function AnalyticsPage() {
                       <TableCell className="text-right">
                         {formatNumber(entry.clicks)}
                       </TableCell>
-                      <TableCell className="text-right text-slate-500">
+                      <TableCell className="text-right text-text-muted">
                         {entry.percentage.toFixed(1)}%
                       </TableCell>
                     </TableRow>
@@ -304,15 +306,15 @@ export default function AnalyticsPage() {
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-slate-700" />
-              <h2 className="text-base font-semibold text-slate-900">
-                Top Links
+              <TrendingUp className="h-5 w-5 text-text" />
+              <h2 className="text-base font-semibold text-text">
+                {t("analytics.topLinks")}
               </h2>
             </div>
           </CardHeader>
           <CardContent className="p-0">
             {topLinksLoading ? (
-              <div className="space-y-0 divide-y divide-slate-100">
+              <div className="space-y-0 divide-y divide-border">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <div key={i} className="flex items-center gap-3 px-6 py-3">
                     <Skeleton className="h-5 w-5 rounded-full" />
@@ -326,8 +328,8 @@ export default function AnalyticsPage() {
               </div>
             ) : topLinks.length === 0 ? (
               <div className="flex items-center justify-center px-6 py-12">
-                <p className="text-sm text-slate-400">
-                  Chua co link nao.
+                <p className="text-sm text-text-faint">
+                  {t("analytics.noLinksData")}
                 </p>
               </div>
             ) : (
@@ -335,16 +337,16 @@ export default function AnalyticsPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead className="w-12">#</TableHead>
-                    <TableHead>San pham</TableHead>
-                    <TableHead className="text-right">Clicks</TableHead>
-                    <TableHead className="text-right">Doanh thu</TableHead>
+                    <TableHead>{t("analytics.product")}</TableHead>
+                    <TableHead className="text-right">{t("dashboard.chart.clicks")}</TableHead>
+                    <TableHead className="text-right">{t("dashboard.chart.revenue")}</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {topLinks.map((link, idx) => (
                     <TableRow key={link.name + idx}>
                       <TableCell>
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface-hover text-xs font-semibold text-text-muted">
                           {link.rank || idx + 1}
                         </span>
                       </TableCell>

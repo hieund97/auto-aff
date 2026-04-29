@@ -26,22 +26,24 @@ import { useToast } from "@/components/ui/toast";
 import { useAuth } from "@/components/shared/auth-provider";
 import { apiClient, ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n/i18n-provider";
 
 /* ------------------------------------------------------------------ */
 /*  Settings tab navigation                                            */
 /* ------------------------------------------------------------------ */
 
-const settingsTabs = [
-  { label: "Chung", href: "/settings", icon: Settings },
-  { label: "Platforms", href: "/settings/platforms", icon: Monitor },
-  { label: "Thanh toan", href: "/settings/billing", icon: CreditCard },
-] as const;
-
 function SettingsNav() {
   const pathname = usePathname();
+  const { t } = useTranslation();
+
+  const settingsTabs = [
+    { label: t("settings.tabs.general"), href: "/settings", icon: Settings },
+    { label: t("settings.tabs.platforms"), href: "/settings/platforms", icon: Monitor },
+    { label: t("settings.tabs.billing"), href: "/settings/billing", icon: CreditCard },
+  ];
 
   return (
-    <div className="mb-6 inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
+    <div className="mb-6 inline-flex rounded-lg border border-border bg-surface p-0.5">
       {settingsTabs.map((tab) => {
         const isActive = pathname === tab.href;
         const Icon = tab.icon;
@@ -52,8 +54,8 @@ function SettingsNav() {
             className={cn(
               "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors",
               isActive
-                ? "bg-blue-600 text-white"
-                : "text-slate-600 hover:text-slate-900",
+                ? "bg-primary text-white"
+                : "text-text-muted hover:text-text",
             )}
           >
             <Icon className="h-4 w-4" />
@@ -78,19 +80,20 @@ function DeleteAccountDialog({
 }) {
   const { toast } = useToast();
   const { logout } = useAuth();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
   async function handleDelete() {
     setLoading(true);
     try {
       await apiClient.delete("/api/auth/account");
-      toast("Tai khoan da duoc xoa.", "success");
+      toast(t("settings.general.deleteAccount"), "success");
       logout();
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the xoa tai khoan. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("common.error");
       toast(message, "error");
     } finally {
       setLoading(false);
@@ -100,20 +103,20 @@ function DeleteAccountDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
-        <DialogTitle>Xoa tai khoan</DialogTitle>
+        <DialogTitle>{t("settings.general.deleteAccount")}</DialogTitle>
         <DialogDescription>
-          Ban co chac chan muon xoa tai khoan? Hanh dong nay khong the hoan tac.
+          {t("settings.general.deleteConfirm")} {t("settings.general.deleteIrreversible")}
         </DialogDescription>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Huy
+            {t("common.cancel")}
           </Button>
           <Button
             className="bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600"
             onClick={handleDelete}
             loading={loading}
           >
-            Xoa tai khoan
+            {t("settings.general.deleteAccount")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -128,49 +131,43 @@ function DeleteAccountDialog({
 export default function SettingsPage() {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation();
 
-  // Profile form state
   const [name, setName] = useState(user?.name ?? "");
   const [email, setEmail] = useState(user?.email ?? "");
   const [profileLoading, setProfileLoading] = useState(false);
 
-  // Password form state
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [passwordLoading, setPasswordLoading] = useState(false);
 
-  // Export state
   const [exportLoading, setExportLoading] = useState(false);
-
-  // Delete dialog
   const [deleteOpen, setDeleteOpen] = useState(false);
 
-  /* ---------- Profile update ---------- */
   async function handleProfileSave() {
     setProfileLoading(true);
     try {
       await apiClient.patch("/api/auth/me", { name, email });
-      toast("Thong tin ca nhan da duoc cap nhat!", "success");
+      toast(t("common.save"), "success");
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the cap nhat thong tin. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("common.error");
       toast(message, "error");
     } finally {
       setProfileLoading(false);
     }
   }
 
-  /* ---------- Password change ---------- */
   async function handlePasswordChange() {
     if (newPassword !== confirmPassword) {
-      toast("Mat khau moi khong khop.", "error");
+      toast(t("settings.general.passwordMismatch"), "error");
       return;
     }
     if (newPassword.length < 8) {
-      toast("Mat khau moi phai co it nhat 8 ky tu.", "error");
+      toast(t("settings.general.passwordMinLength"), "error");
       return;
     }
 
@@ -180,22 +177,21 @@ export default function SettingsPage() {
         currentPassword,
         newPassword,
       });
-      toast("Mat khau da duoc thay doi!", "success");
+      toast(t("settings.general.changePassword"), "success");
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the doi mat khau. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("common.error");
       toast(message, "error");
     } finally {
       setPasswordLoading(false);
     }
   }
 
-  /* ---------- Export data ---------- */
   async function handleExport() {
     setExportLoading(true);
     try {
@@ -203,12 +199,12 @@ export default function SettingsPage() {
       if (data.url) {
         window.open(data.url, "_blank");
       }
-      toast("Du lieu dang duoc tai xuong.", "success");
+      toast(t("settings.general.downloadData"), "success");
     } catch (err) {
       const message =
         err instanceof ApiError
-          ? `Loi: ${err.body}`
-          : "Khong the xuat du lieu. Vui long thu lai.";
+          ? `${t("common.error")}: ${err.body}`
+          : t("common.error");
       toast(message, "error");
     } finally {
       setExportLoading(false);
@@ -217,31 +213,27 @@ export default function SettingsPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-6 py-8">
-      {/* Header */}
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-900">Settings</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Quan ly tai khoan va cau hinh cua ban.
+        <h1 className="text-2xl font-bold text-text">{t("settings.title")}</h1>
+        <p className="mt-1 text-sm text-text-muted">
+          {t("settings.subtitle")}
         </p>
       </div>
 
-      {/* Tab navigation */}
       <SettingsNav />
 
       <div className="space-y-6">
-        {/* Card: Thong tin ca nhan */}
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <User className="h-5 w-5 text-slate-700" />
-              <h2 className="text-base font-semibold text-slate-900">
-                Thong tin ca nhan
+              <User className="h-5 w-5 text-text" />
+              <h2 className="text-base font-semibold text-text">
+                {t("settings.general.profileTitle")}
               </h2>
             </div>
           </CardHeader>
           <CardContent>
             <div className="flex items-start gap-6">
-              {/* Avatar placeholder */}
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xl font-bold text-blue-600">
                 {user?.name
                   ? user.name
@@ -252,16 +244,15 @@ export default function SettingsPage() {
                       .slice(0, 2)
                   : "U"}
               </div>
-
               <div className="flex-1 space-y-4">
                 <Input
-                  label="Ho ten"
+                  label={t("settings.general.fullName")}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nguyen Van A"
                 />
                 <Input
-                  label="Email"
+                  label={t("auth.email")}
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -276,47 +267,45 @@ export default function SettingsPage() {
               loading={profileLoading}
               disabled={!name.trim() || !email.trim()}
             >
-              Luu thay doi
+              {t("common.save")}
             </Button>
           </CardFooter>
         </Card>
 
-        {/* Card: Doi mat khau */}
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Lock className="h-5 w-5 text-slate-700" />
-              <h2 className="text-base font-semibold text-slate-900">
-                Doi mat khau
+              <Lock className="h-5 w-5 text-text" />
+              <h2 className="text-base font-semibold text-text">
+                {t("settings.general.changePassword")}
               </h2>
             </div>
           </CardHeader>
           <CardContent>
             <div className="max-w-md space-y-4">
               <Input
-                label="Mat khau hien tai"
+                label={t("settings.general.currentPassword")}
                 type="password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="********"
               />
               <Input
-                label="Mat khau moi"
+                label={t("settings.general.newPassword")}
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="********"
-                helperText="It nhat 8 ky tu"
               />
               <Input
-                label="Xac nhan mat khau moi"
+                label={t("settings.general.confirmPassword")}
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="********"
                 error={
                   confirmPassword && confirmPassword !== newPassword
-                    ? "Mat khau khong khop"
+                    ? t("settings.general.passwordMismatch")
                     : undefined
                 }
               />
@@ -326,29 +315,25 @@ export default function SettingsPage() {
             <Button
               onClick={handlePasswordChange}
               loading={passwordLoading}
-              disabled={
-                !currentPassword || !newPassword || !confirmPassword
-              }
+              disabled={!currentPassword || !newPassword || !confirmPassword}
             >
-              Doi mat khau
+              {t("settings.general.changePassword")}
             </Button>
           </CardFooter>
         </Card>
 
-        {/* Card: Xuat du lieu */}
         <Card>
           <CardHeader>
             <div className="flex items-center gap-2">
-              <Download className="h-5 w-5 text-slate-700" />
-              <h2 className="text-base font-semibold text-slate-900">
-                Xuat du lieu
+              <Download className="h-5 w-5 text-text" />
+              <h2 className="text-base font-semibold text-text">
+                {t("settings.general.exportData")}
               </h2>
             </div>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-slate-600">
-              Tai xuong ban sao du lieu cua ban bao gom links, analytics va cau
-              hinh platform.
+            <p className="text-sm text-text-muted">
+              {t("settings.general.exportDesc")}
             </p>
           </CardContent>
           <CardFooter className="flex justify-end">
@@ -358,25 +343,23 @@ export default function SettingsPage() {
               loading={exportLoading}
             >
               <Download className="h-4 w-4" />
-              Tai du lieu
+              {t("settings.general.downloadData")}
             </Button>
           </CardFooter>
         </Card>
 
-        {/* Card: Xoa tai khoan */}
         <Card className="border-red-200">
           <CardHeader className="border-red-200">
             <div className="flex items-center gap-2">
               <Trash2 className="h-5 w-5 text-red-600" />
               <h2 className="text-base font-semibold text-red-600">
-                Xoa tai khoan
+                {t("settings.general.deleteAccount")}
               </h2>
             </div>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-red-600">
-              Khi ban xoa tai khoan, tat ca du lieu se bi xoa vinh vien bao gom
-              links, analytics va cau hinh. Hanh dong nay khong the hoan tac.
+              {t("settings.general.deleteWarning")}
             </p>
           </CardContent>
           <CardFooter className="flex justify-end border-red-200">
@@ -385,13 +368,12 @@ export default function SettingsPage() {
               onClick={() => setDeleteOpen(true)}
             >
               <Trash2 className="h-4 w-4" />
-              Xoa tai khoan
+              {t("settings.general.deleteAccount")}
             </Button>
           </CardFooter>
         </Card>
       </div>
 
-      {/* Delete confirmation dialog */}
       <DeleteAccountDialog open={deleteOpen} onOpenChange={setDeleteOpen} />
     </main>
   );
