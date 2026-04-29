@@ -12,6 +12,9 @@ import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import clicksRoutes from "./modules/clicks/clicks.routes.js";
 import platformConfigsRoutes from "./modules/platform-configs/platform-configs.routes.js";
 import commissionsRoutes from "./modules/commissions/commissions.routes.js";
+import apiKeysRoutes from "./modules/api-keys/api-keys.routes.js";
+import publicApiRoutes from "./modules/api-keys/public-api.routes.js";
+import rateLimitPlugin from "./plugins/rate-limit.js";
 import { startClickLoggerWorker } from "./workers/click-logger.worker.js";
 import { startCommissionSyncWorker } from "./workers/commission-sync.worker.js";
 
@@ -22,6 +25,7 @@ export async function buildApp() {
   await app.register(prismaPlugin);
   await app.register(redisPlugin);
   await app.register(authPlugin);
+  await app.register(rateLimitPlugin);
   await app.register(bullPlugin);
 
   await app.register(authRoutes);
@@ -31,6 +35,8 @@ export async function buildApp() {
   await app.register(clicksRoutes);
   await app.register(platformConfigsRoutes);
   await app.register(commissionsRoutes);
+  await app.register(apiKeysRoutes);
+  await app.register(publicApiRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
 
