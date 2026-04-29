@@ -38,10 +38,11 @@ npm test --workspace=apps/api           # Run API tests (vitest)
 - **API patterns:** Each module has `routes.ts`, `service.ts`, `schema.ts` (zod). Routes register on a Fastify instance, services take `prisma`/`redis` as parameters.
 - **Auth:** JWT access tokens (15min) + refresh tokens (7d). `fastify.authenticate` preHandler decorator for protected routes. Public API uses `X-API-Key` header + rate limiting.
 - **Frontend:** Next.js App Router with route groups `(auth)` and `(dashboard)`. API calls via `lib/api.ts` client with auto token refresh. Auth state via React context (`useAuth()`).
-- **Styling:** Tailwind CSS. Design tokens in `globals.css`. Primary blue-600, bg #fafafa, surface white. Use `cn()` from `lib/utils.ts`.
+- **Styling:** Tailwind CSS v4 with CSS variables. Use semantic color classes (`bg-surface`, `text-text`, `border-border`) — never hardcoded colors (`bg-white`, `text-slate-900`). Design tokens in `globals.css` with `.dark` overrides. Use `cn()` from `lib/utils.ts`.
+- **Dark mode:** CSS variable-based via `ThemeProvider` (`lib/theme/theme-provider.tsx`). Supports light/dark/system. Toggle with `useTheme()`. FOUC prevented via inline script in layout.
 - **Icons:** Lucide React only. No emojis in UI.
 - **UI components:** Reusable primitives in `components/ui/` (Button, Input, Card, Badge, Table, Dialog, Toast, Skeleton).
-- **Vietnamese text:** Without diacritics for simplicity (e.g., "Dang nhap" not "Đăng nhập").
+- **i18n:** Vietnamese (with diacritics) + English. Translations in `lib/i18n/vi.json` and `lib/i18n/en.json`. Use `useTranslation()` hook → `t("key")` for all user-facing text. Never hardcode text strings in components.
 
 ## Architecture Decisions
 
