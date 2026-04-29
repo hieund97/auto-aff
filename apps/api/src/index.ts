@@ -8,6 +8,8 @@ import bullPlugin from "./plugins/bull.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import linksRoutes from "./modules/links/links.routes.js";
 import redirectRoutes from "./modules/redirect/redirect.routes.js";
+import analyticsRoutes from "./modules/analytics/analytics.routes.js";
+import clicksRoutes from "./modules/clicks/clicks.routes.js";
 import { startClickLoggerWorker } from "./workers/click-logger.worker.js";
 
 export async function buildApp() {
@@ -22,6 +24,8 @@ export async function buildApp() {
   await app.register(authRoutes);
   await app.register(linksRoutes);
   await app.register(redirectRoutes);
+  await app.register(analyticsRoutes);
+  await app.register(clicksRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
 
