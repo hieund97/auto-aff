@@ -32,12 +32,17 @@ export interface LinkItem {
   id: string;
   name: string;
   originalUrl: string;
-  shortUrl: string;
+  shortCode: string;
   platform: "shopee" | "tiktok" | "lazada";
   clicks: number;
   revenue: number;
   active: boolean;
   imageUrl?: string;
+}
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+function shortUrl(code: string) {
+  return `${API_URL}/r/${code}`;
 }
 
 interface LinkTableProps {
@@ -135,7 +140,7 @@ function ActionsMenu({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-20 mt-1 w-48 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+        <div className="absolute right-0 top-full z-50 mt-1 w-48 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
           {items.map((item) => (
             <button
               key={item.label}
@@ -305,9 +310,9 @@ export function LinkTable({ links, loading, onToggle, onDelete }: LinkTableProps
               <TableCell>
                 <div className="flex items-center gap-1.5">
                   <span className="truncate text-sm text-blue-600 max-w-[140px]">
-                    {link.shortUrl}
+                    {shortUrl(link.shortCode)}
                   </span>
-                  <CopyButton text={link.shortUrl} />
+                  <CopyButton text={shortUrl(link.shortCode)} />
                 </div>
               </TableCell>
 

@@ -15,9 +15,11 @@ import { formatShortNumber } from "@/lib/utils";
 interface TopLink {
   id: string;
   name: string;
-  shortUrl: string;
+  shortCode: string;
   clicks: number;
 }
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 /* ------------------------------------------------------------------ */
 /*  Component                                                          */
@@ -80,7 +82,7 @@ export function TopLinks() {
                   </p>
                   <p className="flex items-center gap-1 truncate text-xs text-slate-500">
                     <ExternalLink className="h-3 w-3 shrink-0" />
-                    {link.shortUrl}
+                    {`${API_URL}/r/${link.shortCode}`}
                   </p>
                 </div>
                 <span className="shrink-0 text-sm font-semibold text-slate-700">

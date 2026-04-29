@@ -9,8 +9,9 @@ import { useToast } from "@/components/ui/toast";
 
 interface ConvertResponse {
   id: string;
-  shortUrl: string;
+  shortCode: string;
   originalUrl: string;
+  affiliateUrl: string;
 }
 
 export function QuickConvert() {
@@ -48,7 +49,7 @@ export function QuickConvert() {
   async function handleCopy() {
     if (!result) return;
     try {
-      await navigator.clipboard.writeText(result.shortUrl);
+      await navigator.clipboard.writeText(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/r/${result.shortCode}`);
       setCopied(true);
       toast("Da copy link!", "success");
       setTimeout(() => setCopied(false), 2000);
@@ -87,7 +88,7 @@ export function QuickConvert() {
                 Link da duoc tao thanh cong!
               </p>
               <p className="mt-0.5 truncate text-sm font-semibold text-green-900">
-                {result.shortUrl}
+                {`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"}/r/${result.shortCode}`}
               </p>
             </div>
             <Button

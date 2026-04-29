@@ -22,7 +22,10 @@ import { startCommissionSyncWorker } from "./workers/commission-sync.worker.js";
 export async function buildApp() {
   const app = Fastify({ logger: config.NODE_ENV !== "test" });
 
-  await app.register(cors, { origin: config.WEB_URL });
+  await app.register(cors, {
+    origin: config.NODE_ENV === "development" ? true : config.WEB_URL,
+    credentials: true,
+  });
   await app.register(prismaPlugin);
   await app.register(redisPlugin);
   await app.register(authPlugin);

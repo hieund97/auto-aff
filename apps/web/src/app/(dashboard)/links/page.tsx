@@ -36,15 +36,20 @@ interface LinksResponse {
   limit: number;
 }
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+function toShortUrl(code: string) {
+  return `${API_URL}/r/${code}`;
+}
+
 interface ConvertResponse {
   id: string;
-  shortUrl: string;
+  shortCode: string;
   originalUrl: string;
 }
 
 interface BulkResult {
   url: string;
-  shortUrl?: string;
+  shortCode?: string;
   error?: string;
 }
 
@@ -118,7 +123,7 @@ function NewLinkDialog({
   async function handleCopy() {
     if (!result) return;
     try {
-      await navigator.clipboard.writeText(result.shortUrl);
+      await navigator.clipboard.writeText(toShortUrl(result.shortCode));
       setCopied(true);
       toast("Da copy!", "success");
       setTimeout(() => setCopied(false), 2000);
@@ -181,7 +186,7 @@ function NewLinkDialog({
                 </p>
                 <div className="flex items-center justify-between gap-3">
                   <p className="truncate text-sm font-semibold text-green-900">
-                    {result.shortUrl}
+                    {toShortUrl(result.shortCode)}
                   </p>
                   <button
                     type="button"
@@ -251,7 +256,7 @@ function BulkImportDialog({
         urls: lines,
       });
       setResults(data);
-      const successes = data.filter((r) => r.shortUrl).length;
+      const successes = data.filter((r) => r.shortCode).length;
       const errors = data.filter((r) => r.error).length;
       toast(
         `Da chuyen doi ${successes} link${errors > 0 ? `, ${errors} loi` : ""}`,
@@ -345,15 +350,15 @@ function BulkImportDialog({
                           </span>
                         </td>
                         <td className="px-3 py-2">
-                          {r.shortUrl ? (
+                          {r.shortCode ? (
                             <div className="flex items-center gap-1.5">
                               <span className="text-blue-600 truncate max-w-[160px]">
-                                {r.shortUrl}
+                                {toShortUrl(r.shortCode)}
                               </span>
                               <button
                                 type="button"
                                 onClick={() =>
-                                  handleCopyResult(r.shortUrl!, i)
+                                  handleCopyResult(toShortUrl(r.shortCode!), i)
                                 }
                                 className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-900 transition-colors"
                               >
@@ -573,7 +578,7 @@ export default function LinksPage() {
       {!loading && links.length === 0 && !debouncedSearch && platform === "all" ? (
         <EmptyState onCreateClick={() => setNewLinkOpen(true)} />
       ) : (
-        <Card className="overflow-hidden">
+        <Card>
           <LinkTable
             links={links}
             loading={loading}

@@ -1,4 +1,8 @@
+import dotenv from "dotenv";
+import { resolve } from "path";
 import { z } from "zod";
+
+dotenv.config({ path: resolve(import.meta.dirname, "../../../.env") });
 
 const envSchema = z.object({
   DATABASE_URL: z.string(),

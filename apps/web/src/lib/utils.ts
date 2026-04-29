@@ -11,26 +11,27 @@ export function cn(...inputs: ClassValue[]): string {
 /**
  * Format a number as Vietnamese Dong currency (e.g., "4,250,000d").
  */
-export function formatCurrency(amount: number): string {
-  return `${amount.toLocaleString("en-US")}d`;
+export function formatCurrency(amount: number | null | undefined): string {
+  return `${(amount ?? 0).toLocaleString("en-US")}d`;
 }
 
 /**
  * Format a number with commas (e.g., "12,847").
  */
-export function formatNumber(num: number): string {
-  return num.toLocaleString("en-US");
+export function formatNumber(num: number | null | undefined): string {
+  return (num ?? 0).toLocaleString("en-US");
 }
 
 /**
  * Format a number in short form (e.g., "12.8K", "2.1M").
  */
-export function formatShortNumber(num: number): string {
-  if (num >= 1_000_000) {
-    return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+export function formatShortNumber(num: number | null | undefined): string {
+  const n = num ?? 0;
+  if (n >= 1_000_000) {
+    return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
   }
-  if (num >= 1_000) {
-    return `${(num / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  if (n >= 1_000) {
+    return `${(n / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
   }
-  return num.toString();
+  return n.toString();
 }
