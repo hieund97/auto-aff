@@ -4,8 +4,11 @@ import { config } from "./config.js";
 import prismaPlugin from "./plugins/prisma.js";
 import redisPlugin from "./plugins/redis.js";
 import authPlugin from "./plugins/auth.js";
+import bullPlugin from "./plugins/bull.js";
 import authRoutes from "./modules/auth/auth.routes.js";
 import linksRoutes from "./modules/links/links.routes.js";
+import redirectRoutes from "./modules/redirect/redirect.routes.js";
+import { startClickLoggerWorker } from "./workers/click-logger.worker.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: config.NODE_ENV !== "test" });
@@ -14,11 +17,19 @@ export async function buildApp() {
   await app.register(prismaPlugin);
   await app.register(redisPlugin);
   await app.register(authPlugin);
+  await app.register(bullPlugin);
 
   await app.register(authRoutes);
   await app.register(linksRoutes);
+  await app.register(redirectRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
+
+  // Start the click-logger BullMQ worker
+  const clickWorker = startClickLoggerWorker();
+  app.addHook("onClose", async () => {
+    await clickWorker.close();
+  });
 
   return app;
 }
