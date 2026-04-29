@@ -14,6 +14,7 @@ import platformConfigsRoutes from "./modules/platform-configs/platform-configs.r
 import commissionsRoutes from "./modules/commissions/commissions.routes.js";
 import apiKeysRoutes from "./modules/api-keys/api-keys.routes.js";
 import publicApiRoutes from "./modules/api-keys/public-api.routes.js";
+import subscriptionsRoutes from "./modules/subscriptions/subscriptions.routes.js";
 import rateLimitPlugin from "./plugins/rate-limit.js";
 import { startClickLoggerWorker } from "./workers/click-logger.worker.js";
 import { startCommissionSyncWorker } from "./workers/commission-sync.worker.js";
@@ -37,6 +38,7 @@ export async function buildApp() {
   await app.register(commissionsRoutes);
   await app.register(apiKeysRoutes);
   await app.register(publicApiRoutes);
+  await app.register(subscriptionsRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
 
