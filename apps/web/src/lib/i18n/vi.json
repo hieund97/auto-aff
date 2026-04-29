@@ -1,0 +1,430 @@
+{
+  "common": {
+    "save": "Lưu thay đổi",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "copy": "Copy",
+    "copied": "Đã copy!",
+    "loading": "Đang tải...",
+    "error": "Lỗi",
+    "prev": "Trước",
+    "next": "Tiếp",
+    "search": "Tìm kiếm",
+    "create": "Tạo",
+    "active": "Active",
+    "inactive": "Inactive",
+    "all": "Tất cả",
+    "showing": "Hiển thị {from}-{to} trên {total}",
+    "noData": "Chưa có dữ liệu",
+    "confirm": "Xác nhận",
+    "back": "Quay lại",
+    "or": "hoặc"
+  },
+  "auth": {
+    "login": "Đăng nhập",
+    "loginTitle": "Đăng nhập vào tài khoản",
+    "register": "Đăng ký",
+    "registerTitle": "Tạo tài khoản miễn phí",
+    "logout": "Đăng xuất",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Họ và tên",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
+    "forgotPassword": "Quên mật khẩu?",
+    "forgotPasswordTitle": "Đặt lại mật khẩu",
+    "forgotPasswordDesc": "Nhập email của bạn và chúng tôi sẽ gửi link đặt lại mật khẩu.",
+    "sendResetLink": "Gửi link đặt lại mật khẩu",
+    "resetEmailSent": "Email đã được gửi",
+    "resetEmailSentDesc": "Vui lòng kiểm tra hộp thư của bạn để đặt lại mật khẩu.",
+    "backToLogin": "Quay lại đăng nhập",
+    "noAccount": "Chưa có tài khoản?",
+    "hasAccount": "Đã có tài khoản?",
+    "createAccount": "Tạo tài khoản",
+    "passwordMin": "Mật khẩu phải có ít nhất 8 ký tự.",
+    "loginError": "Email hoặc mật khẩu không chính xác.",
+    "registerError": "Không thể tạo tài khoản. Vui lòng thử lại.",
+    "networkError": "Không thể kết nối đến server. Vui lòng thử lại."
+  },
+  "nav": {
+    "features": "Tính năng",
+    "pricing": "Bảng giá",
+    "apiDocs": "API Docs",
+    "blog": "Blog",
+    "startFree": "Bắt đầu miễn phí",
+    "dashboard": "Dashboard",
+    "links": "Links",
+    "analytics": "Analytics",
+    "api": "API",
+    "settings": "Cài đặt"
+  },
+  "dashboard": {
+    "quickConvert": {
+      "placeholder": "Dán link Shopee vào đây...",
+      "convert": "Chuyển đổi",
+      "success": "Link đã được tạo thành công!",
+      "copyError": "Không thể copy link",
+      "convertError": "Không thể chuyển đổi link. Vui lòng thử lại."
+    },
+    "stats": {
+      "totalClicks": "Tổng Clicks",
+      "conversions": "Đơn hàng",
+      "revenue": "Doanh thu",
+      "activeLinks": "Links hoạt động",
+      "vsLastMonth": "so với tháng trước"
+    },
+    "chart": {
+      "title": "Clicks & Doanh thu",
+      "clicks": "Clicks",
+      "revenue": "Doanh thu",
+      "noData": "Chưa có dữ liệu. Hãy tạo link và chia sẻ!",
+      "7d": "7 ngày",
+      "30d": "30 ngày",
+      "90d": "90 ngày"
+    },
+    "topLinks": {
+      "title": "Top Links",
+      "viewAll": "Xem tất cả",
+      "noLinks": "Chưa có link nào",
+      "clicks": "clicks"
+    }
+  },
+  "links": {
+    "title": "Links",
+    "subtitle": "Quản lý tất cả affiliate links của bạn.",
+    "searchPlaceholder": "Tìm kiếm link...",
+    "newLink": "Link mới",
+    "bulkImport": "Nhập hàng loạt",
+    "newLinkTitle": "Tạo link mới",
+    "newLinkDesc": "Dán link sản phẩm vào đây để tạo affiliate link.",
+    "productUrl": "URL sản phẩm",
+    "bulkTitle": "Nhập hàng loạt",
+    "bulkDesc": "Dán nhiều URL (mỗi dòng một link) để chuyển đổi hàng loạt.",
+    "bulkPlaceholder": "Dán URL vào đây, mỗi dòng một link...",
+    "convertAll": "Chuyển đổi tất cả",
+    "originalUrl": "URL gốc",
+    "result": "Kết quả",
+    "unknownError": "Lỗi không xác định",
+    "emptyTitle": "Chưa có link nào",
+    "emptyDesc": "Tạo link đầu tiên để bắt đầu kiếm hoa hồng!",
+    "createFirst": "Tạo link đầu tiên",
+    "noMatch": "Không tìm thấy link nào phù hợp.",
+    "linkEnabled": "Link đã được bật",
+    "linkDisabled": "Link đã được tắt",
+    "linkDeleted": "Link đã được xóa",
+    "converted": "Đã chuyển đổi {success} link",
+    "convertedWithErrors": "Đã chuyển đổi {success} link, {errors} lỗi",
+    "table": {
+      "product": "Sản phẩm",
+      "shortLink": "Short Link",
+      "platform": "Platform",
+      "clicks": "Clicks",
+      "revenue": "Doanh thu",
+      "status": "Trạng thái",
+      "actions": "Thao tác",
+      "viewAnalytics": "Xem analytics",
+      "editTags": "Chỉnh sửa tags",
+      "enableLink": "Bật link",
+      "disableLink": "Tắt link"
+    }
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "subtitle": "Quản lý tài khoản và cấu hình của bạn.",
+    "tabs": {
+      "general": "Chung",
+      "platforms": "Platforms",
+      "billing": "Thanh toán"
+    },
+    "general": {
+      "profileTitle": "Thông tin cá nhân",
+      "fullName": "Họ tên",
+      "changePassword": "Đổi mật khẩu",
+      "currentPassword": "Mật khẩu hiện tại",
+      "newPassword": "Mật khẩu mới",
+      "confirmPassword": "Xác nhận mật khẩu mới",
+      "passwordMismatch": "Mật khẩu mới không khớp.",
+      "passwordMinLength": "Mật khẩu mới phải có ít nhất 8 ký tự.",
+      "exportData": "Xuất dữ liệu",
+      "exportDesc": "Tải xuống bản sao dữ liệu của bạn bao gồm links, clicks và hoa hồng.",
+      "downloadData": "Tải dữ liệu",
+      "deleteAccount": "Xóa tài khoản",
+      "deleteWarning": "Hành động này sẽ xóa vĩnh viễn tài khoản và toàn bộ dữ liệu của bạn.",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa tài khoản?",
+      "deleteIrreversible": "Hành động này không thể hoàn tác. Tất cả dữ liệu sẽ bị xóa vĩnh viễn."
+    },
+    "platforms": {
+      "title": "Cấu hình Platform",
+      "addPlatform": "Thêm platform",
+      "addDesc": "Cấu hình platform affiliate mới để bắt đầu chuyển đổi link.",
+      "selectPlatform": "Chọn platform",
+      "affiliateId": "Affiliate ID",
+      "apiKey": "API Key (tùy chọn)",
+      "apiSecret": "API Secret (tùy chọn)",
+      "verified": "Đã xác minh",
+      "pendingVerification": "Chờ xác minh",
+      "emptyTitle": "Chưa cấu hình platform nào",
+      "emptyDesc": "Thêm platform affiliate để bắt đầu chuyển đổi link và kiếm hoa hồng.",
+      "deletePlatform": "Xóa platform",
+      "deleteConfirm": "Bạn có chắc chắn muốn xóa cấu hình platform này?"
+    },
+    "billing": {
+      "currentPlan": "Gói hiện tại",
+      "currentPeriod": "Kỳ hiện tại kết thúc:",
+      "featuresIncluded": "Tính năng bao gồm:",
+      "upgrade": "Nâng cấp",
+      "otherPlans": "Các gói khác",
+      "popular": "Phổ biến",
+      "cancelPlan": "Hủy gói",
+      "changePlan": "Đổi gói",
+      "cancelConfirm": "Bạn có chắc chắn muốn hủy gói?",
+      "cancelDesc": "Bạn vẫn có thể sử dụng đến hết kỳ thanh toán hiện tại.",
+      "paymentHistory": "Lịch sử thanh toán",
+      "date": "Ngày",
+      "plan": "Gói",
+      "amount": "Số tiền",
+      "status": "Trạng thái"
+    }
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Theo dõi hiệu suất clicks và doanh thu của bạn.",
+    "geoBreakdown": "Phân bố địa lý",
+    "country": "Quốc gia",
+    "topLinks": "Top Links",
+    "product": "Sản phẩm",
+    "noGeoData": "Chưa có dữ liệu địa lý.",
+    "noLinksData": "Chưa có link nào."
+  },
+  "apiKeys": {
+    "title": "API Keys",
+    "subtitle": "Quản lý API keys để tích hợp với ứng dụng của bạn.",
+    "createKey": "Tạo API Key",
+    "createDesc": "Đặt tên cho API key để dễ quản lý.",
+    "keyName": "Tên API Key",
+    "keyWarning": "Lưu lại key này — sẽ không hiển thị lại",
+    "revokeKey": "Thu hồi API Key",
+    "revokeConfirm": "Bạn có chắc chắn muốn thu hồi key này?",
+    "revokeDesc": "Các ứng dụng sử dụng key này sẽ không thể truy cập API.",
+    "emptyTitle": "Chưa có API key nào",
+    "emptyDesc": "Tạo API key để tích hợp Auto-Aff vào website hoặc ứng dụng của bạn.",
+    "usageTitle": "API Usage",
+    "requestsPerDay": "requests/ngày",
+    "noApiAccess": "Gói Free không hỗ trợ API. Nâng cấp lên Pro hoặc Business.",
+    "table": {
+      "name": "Tên",
+      "key": "Key",
+      "created": "Ngày tạo",
+      "lastUsed": "Lần dùng cuối",
+      "requestsToday": "Requests hôm nay",
+      "status": "Trạng thái",
+      "actions": "Thao tác",
+      "revoke": "Thu hồi",
+      "revoked": "Đã thu hồi",
+      "never": "Chưa sử dụng"
+    }
+  },
+  "landing": {
+    "hero": {
+      "badge": "Hỗ trợ Shopee, TikTok Shop, Lazada",
+      "title": "Biến mọi link sản phẩm thành nguồn thu nhập tự động",
+      "subtitle": "Chuyển đổi link affiliate, rút gọn, theo dõi click và tính hoa hồng — tất cả chỉ trong 1 nền tảng duy nhất. Bắt đầu miễn phí, không cần thẻ tín dụng.",
+      "cta": "Bắt đầu miễn phí",
+      "demo": "Xem demo",
+      "note": "Miễn phí 100 link/tháng · Không cần thẻ tín dụng · Setup trong 30 giây"
+    },
+    "demo": {
+      "label": "Thử ngay — Dán link Shopee bất kỳ",
+      "outputLabel": "Link affiliate của bạn",
+      "affiliateAttached": "Affiliate ID đã gắn",
+      "linkShortened": "Link rút gọn",
+      "trackingEnabled": "Click tracking bật"
+    },
+    "logos": {
+      "title": "Được tin tưởng bởi hàng ngàn publisher tại Việt Nam"
+    },
+    "stats": {
+      "links": "Links đã tạo",
+      "clicks": "Clicks tracked",
+      "publishers": "Publishers",
+      "uptime": "Uptime"
+    },
+    "howItWorks": {
+      "label": "Cách hoạt động",
+      "title": "3 bước đơn giản",
+      "subtitle": "Từ link Shopee bình thường đến thu nhập affiliate — chỉ mất 30 giây.",
+      "step1Title": "Dán link sản phẩm",
+      "step1Desc": "Paste link Shopee, TikTok Shop hoặc Lazada vào ô input. Hỗ trợ dán nhiều link cùng lúc.",
+      "step2Title": "Tự động chuyển đổi",
+      "step2Desc": "Hệ thống tự động gắn affiliate ID, tạo short link và bắt đầu tracking click ngay lập tức.",
+      "step3Title": "Nhận hoa hồng",
+      "step3Desc": "Chia sẻ link, theo dõi conversion real-time và nhận hoa hồng tự động từ mỗi đơn hàng."
+    },
+    "features": {
+      "label": "Tính năng",
+      "title": "Mọi thứ bạn cần để kiếm tiền từ Affiliate",
+      "subtitle": "Công cụ mạnh mẽ, giao diện đơn giản — được xây dựng cho cả KOL lẫn Publisher.",
+      "analytics": {
+        "tag": "Analytics",
+        "title": "Dashboard real-time — biết link nào đang hiệu quả",
+        "desc": "Theo dõi clicks, conversions, revenue theo thời gian thực. Biết chính xác link nào, kênh nào mang lại nhiều đơn hàng nhất.",
+        "feature1": "Biểu đồ clicks & revenue theo 7d / 30d / 90d",
+        "feature2": "Top links, conversion rate, geo breakdown",
+        "feature3": "Export data CSV cho báo cáo"
+      },
+      "api": {
+        "tag": "API",
+        "title": "API mạnh mẽ cho Publisher",
+        "desc": "Tích hợp API vào website, app hoặc hệ thống của bạn để tự động convert mọi link sản phẩm thành link affiliate.",
+        "feature1": "RESTful API với documentation đầy đủ",
+        "feature2": "Bulk convert hàng trăm link/request",
+        "feature3": "Webhook notification khi có đơn hàng"
+      },
+      "commission": {
+        "tag": "Hoa hồng",
+        "title": "Tính hoa hồng tự động — không cần check thủ công",
+        "desc": "Kết nối trực tiếp với Shopee Affiliate API. Dữ liệu đơn hàng, hoa hồng được sync tự động mỗi 6h và hiển thị trên dashboard.",
+        "feature1": "Sync từ Shopee Affiliate API mỗi 6 giờ",
+        "feature2": "Tracking trạng thái: pending, approved, paid",
+        "feature3": "Báo cáo hoa hồng theo ngày, tuần, tháng"
+      },
+      "multiPlatform": {
+        "tag": "Multi-platform",
+        "title": "Một dashboard — mọi sàn TMĐT",
+        "desc": "Quản lý affiliate link từ Shopee, TikTok Shop và Lazada trong cùng một giao diện. Không cần chuyển qua lại giữa các platform.",
+        "feature1": "Tự động nhận diện platform từ URL",
+        "feature2": "Thống kê tổng hợp cross-platform",
+        "feature3": "So sánh hiệu quả giữa các sàn"
+      }
+    },
+    "comparison": {
+      "label": "So sánh",
+      "title": "Trước vs. Sau khi dùng Auto-Aff",
+      "subtitle": "Từ quy trình thủ công tốn thời gian đến tự động hóa hoàn toàn.",
+      "beforeLabel": "Không có Auto-Aff",
+      "afterLabel": "Với Auto-Aff",
+      "before1": "Copy link thủ công, dán affiliate ID bằng tay",
+      "before2": "Không biết link nào có người click",
+      "before3": "Check hoa hồng từng sàn một, rất mất thời gian",
+      "before4": "Link dài, xấu, không chuyên nghiệp",
+      "before5": "Không có data để tối ưu chiến lược",
+      "after1": "1 click tự động convert + rút gọn",
+      "after2": "Real-time tracking mọi click, mọi device",
+      "after3": "Hoa hồng tự động sync, dashboard tổng hợp",
+      "after4": "Short link chuyên nghiệp, tăng trust",
+      "after5": "Analytics chi tiết để tối ưu chiến lược"
+    },
+    "testimonials": {
+      "t1Text": "Trước đây mình mất 2 tiếng mỗi ngày để convert link và check hoa hồng. Giờ Auto-Aff làm hết trong 30 giây. Revenue tăng 40% nhờ biết link nào hiệu quả.",
+      "t1Name": "Trần Hoàng",
+      "t1Role": "KOL Tech · 120K followers",
+      "t2Text": "API của Auto-Aff quá tuyệt. Mình tích hợp vào blog review sản phẩm, mọi link tự động convert thành affiliate. Hoa hồng tháng tăng gấp 3 lần.",
+      "t2Name": "Nguyễn Linh",
+      "t2Role": "Owner reviewdeal.vn",
+      "t3Text": "Team mình quản lý 500+ link affiliate mỗi tháng. Dashboard của Auto-Aff giúp thấy ngay kênh nào ROI cao nhất. Short link chuyên nghiệp hơn hẳn.",
+      "t3Name": "Phạm Đức",
+      "t3Role": "Marketing Lead · Agency AMVN"
+    },
+    "pricing": {
+      "label": "Bảng giá",
+      "title": "Đơn giản, minh bạch, không ẩn phí",
+      "subtitle": "Bắt đầu miễn phí. Nâng cấp khi cần.",
+      "monthly": "Tháng",
+      "annual": "Năm",
+      "save20": "Tiết kiệm 20%",
+      "free": {
+        "name": "Free",
+        "price": "0đ",
+        "period": "/tháng",
+        "desc": "Dành cho cá nhân mới bắt đầu với affiliate marketing.",
+        "cta": "Bắt đầu",
+        "f1": "100 links/tháng",
+        "f2": "Click tracking cơ bản",
+        "f3": "1 platform (Shopee)",
+        "f4": "API access",
+        "f5": "Commission sync",
+        "f6": "Custom domain"
+      },
+      "pro": {
+        "name": "Pro",
+        "price": "159K",
+        "period": "/tháng",
+        "badge": "Phổ biến nhất",
+        "desc": "Dành cho KOL, Influencer và Publisher nghiêm túc.",
+        "cta": "Nâng cấp Pro",
+        "f1": "2,000 links/tháng",
+        "f2": "Full analytics + export",
+        "f3": "3 platforms",
+        "f4": "API access (1K req/day)",
+        "f5": "Commission sync",
+        "f6": "Custom domain"
+      },
+      "business": {
+        "name": "Business",
+        "price": "399K",
+        "period": "/tháng",
+        "desc": "Dành cho Agency và team marketing chuyên nghiệp.",
+        "cta": "Liên hệ",
+        "f1": "Unlimited links",
+        "f2": "Advanced analytics + export",
+        "f3": "All platforms",
+        "f4": "API access (10K req/day)",
+        "f5": "Commission sync",
+        "f6": "Custom domain + Priority support"
+      }
+    },
+    "faq": {
+      "title": "Câu hỏi thường gặp",
+      "q1": "Auto-Aff có miễn phí không?",
+      "a1": "Có! Gói Free cho phép bạn tạo 100 link/tháng với click tracking cơ bản. Không cần thẻ tín dụng, không giới hạn thời gian.",
+      "q2": "Tôi cần đăng ký Shopee Affiliate trước không?",
+      "a2": "Cần. Bạn cần có tài khoản Shopee Affiliate Program để lấy Affiliate ID. Auto-Aff giúp bạn tự động hóa việc convert link và tracking, nhưng affiliate ID là của bạn.",
+      "q3": "Dữ liệu của tôi có an toàn không?",
+      "a3": "Hoàn toàn. API key/secret được mã hóa AES-256. Kết nối HTTPS, dữ liệu lưu trên server bảo mật với backup hàng ngày.",
+      "q4": "Tôi có thể hủy gói trả phí bất cứ lúc nào không?",
+      "a4": "Có. Bạn có thể hủy bất cứ lúc nào. Tài khoản sẽ chuyển về gói Free khi hết chu kỳ thanh toán hiện tại. Dữ liệu và links vẫn được giữ nguyên.",
+      "q5": "API có tài liệu hướng dẫn không?",
+      "a5": "Có. Chúng tôi cung cấp API documentation đầy đủ với code examples cho JavaScript, Python và cURL. Bắt đầu tích hợp chỉ trong vài phút."
+    },
+    "trust": {
+      "security": "Bảo mật AES-256",
+      "securityDesc": "API key mã hóa, kết nối SSL/TLS",
+      "uptime": "99.9% Uptime",
+      "uptimeDesc": "SLA đảm bảo, monitoring 24/7",
+      "docs": "API Docs đầy đủ",
+      "docsDesc": "RESTful API, code examples, SDKs",
+      "support": "Hỗ trợ nhanh",
+      "supportDesc": "Email & chat, phản hồi trong 24h"
+    },
+    "cta": {
+      "title": "Sẵn sàng kiếm tiền từ Affiliate?",
+      "subtitle": "Bắt đầu miễn phí ngay hôm nay. Không cần thẻ tín dụng. Setup chỉ mất 30 giây.",
+      "button": "Tạo tài khoản miễn phí"
+    },
+    "footer": {
+      "desc": "Nền tảng chuyển đổi link affiliate tự động cho Shopee, TikTok Shop và Lazada. Được tin tưởng bởi 1,200+ publishers tại Việt Nam.",
+      "product": "Sản phẩm",
+      "features": "Tính năng",
+      "changelog": "Changelog",
+      "resources": "Tài nguyên",
+      "guide": "Hướng dẫn",
+      "contact": "Liên hệ",
+      "legal": "Pháp lý",
+      "terms": "Điều khoản",
+      "privacy": "Chính sách",
+      "security": "Bảo mật",
+      "copyright": "© 2026 Auto-Aff. All rights reserved.",
+      "madeIn": "Made in Vietnam"
+    }
+  },
+  "theme": {
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Hệ thống"
+  },
+  "language": {
+    "vi": "Tiếng Việt",
+    "en": "English"
+  }
+}
