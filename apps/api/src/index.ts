@@ -5,6 +5,7 @@ import prismaPlugin from "./plugins/prisma.js";
 import redisPlugin from "./plugins/redis.js";
 import authPlugin from "./plugins/auth.js";
 import authRoutes from "./modules/auth/auth.routes.js";
+import linksRoutes from "./modules/links/links.routes.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: config.NODE_ENV !== "test" });
@@ -15,6 +16,7 @@ export async function buildApp() {
   await app.register(authPlugin);
 
   await app.register(authRoutes);
+  await app.register(linksRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
 
