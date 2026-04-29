@@ -10,7 +10,10 @@ import linksRoutes from "./modules/links/links.routes.js";
 import redirectRoutes from "./modules/redirect/redirect.routes.js";
 import analyticsRoutes from "./modules/analytics/analytics.routes.js";
 import clicksRoutes from "./modules/clicks/clicks.routes.js";
+import platformConfigsRoutes from "./modules/platform-configs/platform-configs.routes.js";
+import commissionsRoutes from "./modules/commissions/commissions.routes.js";
 import { startClickLoggerWorker } from "./workers/click-logger.worker.js";
+import { startCommissionSyncWorker } from "./workers/commission-sync.worker.js";
 
 export async function buildApp() {
   const app = Fastify({ logger: config.NODE_ENV !== "test" });
@@ -26,6 +29,8 @@ export async function buildApp() {
   await app.register(redirectRoutes);
   await app.register(analyticsRoutes);
   await app.register(clicksRoutes);
+  await app.register(platformConfigsRoutes);
+  await app.register(commissionsRoutes);
 
   app.get("/health", async () => ({ status: "ok" }));
 
@@ -33,6 +38,14 @@ export async function buildApp() {
   const clickWorker = startClickLoggerWorker();
   app.addHook("onClose", async () => {
     await clickWorker.close();
+  });
+
+  // Start the commission-sync BullMQ worker (runs every 6 hours)
+  const { worker: commissionWorker, queue: commissionQueue } =
+    startCommissionSyncWorker();
+  app.addHook("onClose", async () => {
+    await commissionWorker.close();
+    await commissionQueue.close();
   });
 
   return app;
