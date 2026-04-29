@@ -45,28 +45,28 @@ export function Pricing() {
   ];
 
   return (
-    <section id="pricing" className="bg-white px-6 py-20">
+    <section id="pricing" className="bg-surface px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">{t("landing.pricing.label")}</p>
-          <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">{t("landing.pricing.title")}</h2>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("landing.pricing.label")}</p>
+          <h2 className="mt-3 text-3xl font-bold text-text md:text-4xl">{t("landing.pricing.title")}</h2>
         </div>
         <div className="mt-10 flex items-center justify-center gap-3">
-          <span className={cn("text-sm font-medium", !annual ? "text-slate-900" : "text-slate-400")}>{t("landing.pricing.monthly")}</span>
-          <button onClick={() => setAnnual(!annual)} className={cn("relative inline-flex h-6 w-11 items-center rounded-full transition-colors", annual ? "bg-blue-600" : "bg-slate-200")} aria-label="Toggle annual pricing">
-            <span className={cn("inline-block h-4 w-4 rounded-full bg-white transition-transform", annual ? "translate-x-6" : "translate-x-1")} />
+          <span className={cn("text-sm font-medium", !annual ? "text-text" : "text-text-faint")}>{t("landing.pricing.monthly")}</span>
+          <button onClick={() => setAnnual(!annual)} className={cn("relative inline-flex h-6 w-11 items-center rounded-full transition-colors", annual ? "bg-primary" : "bg-surface-hover")} aria-label="Toggle annual pricing">
+            <span className={cn("inline-block h-4 w-4 rounded-full bg-surface transition-transform", annual ? "translate-x-6" : "translate-x-1")} />
           </button>
-          <span className={cn("text-sm font-medium", annual ? "text-slate-900" : "text-slate-400")}>{t("landing.pricing.annual")}<span className="ml-1 text-xs text-green-600">(-20%)</span></span>
+          <span className={cn("text-sm font-medium", annual ? "text-text" : "text-text-faint")}>{t("landing.pricing.annual")}<span className="ml-1 text-xs text-green-600">(-20%)</span></span>
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
           {plans.map((plan) => (
-            <div key={plan.name} className={cn("relative rounded-xl border p-8", plan.highlighted ? "border-blue-600 bg-white shadow-lg ring-1 ring-blue-600" : "border-slate-200 bg-white")}>
-              {plan.badge && (<span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">{plan.badge}</span>)}
-              <h3 className="text-lg font-semibold text-slate-900">{plan.name}</h3>
-              <p className="mt-1 text-sm text-slate-500">{plan.description}</p>
-              <div className="mt-6"><span className="text-4xl font-bold text-slate-900">{annual ? plan.annualPrice : plan.monthlyPrice}</span><span className="text-sm text-slate-400">{t("landing.pricing.free.period")}</span></div>
+            <div key={plan.name} className={cn("relative rounded-xl border p-8", plan.highlighted ? "border-blue-600 bg-surface shadow-lg ring-1 ring-blue-600" : "border-border bg-surface")}>
+              {plan.badge && (<span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">{plan.badge}</span>)}
+              <h3 className="text-lg font-semibold text-text">{plan.name}</h3>
+              <p className="mt-1 text-sm text-text-muted">{plan.description}</p>
+              <div className="mt-6"><span className="text-4xl font-bold text-text">{annual ? plan.annualPrice : plan.monthlyPrice}</span><span className="text-sm text-text-faint">{t("landing.pricing.free.period")}</span></div>
               <ul className="mt-8 space-y-3">
-                {plan.features.map((f) => (<li key={f.text} className="flex items-center gap-3">{f.included ? <Check className="h-4 w-4 text-green-600" /> : <X className="h-4 w-4 text-slate-300" />}<span className={cn("text-sm", f.included ? "text-slate-600" : "text-slate-400")}>{f.text}</span></li>))}
+                {plan.features.map((f) => (<li key={f.text} className="flex items-center gap-3">{f.included ? <Check className="h-4 w-4 text-green-600" /> : <X className="h-4 w-4 text-text-faint" />}<span className={cn("text-sm", f.included ? "text-text-muted" : "text-text-faint")}>{f.text}</span></li>))}
               </ul>
               <div className="mt-8"><Link href="/register" className="block"><Button variant={plan.highlighted ? "primary" : "outline"} size="lg" className="w-full">{plan.cta}</Button></Link></div>
             </div>

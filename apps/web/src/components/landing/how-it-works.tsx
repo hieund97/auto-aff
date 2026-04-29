@@ -22,10 +22,10 @@ export function HowItWorks() {
           {steps.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.step} className="group rounded-xl border border-slate-200 bg-white p-8 transition-all hover:border-blue-200 hover:shadow-md">
+              <div key={item.step} className="group rounded-xl border border-border bg-surface p-8 transition-all hover:border-blue-200 hover:shadow-md">
                 <div className="mb-4 flex items-center gap-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-primary transition-colors group-hover:bg-blue-600 group-hover:text-white"><Icon className="h-6 w-6" /></div>
-                  <span className="text-sm font-bold text-slate-300">{item.step}</span>
+                  <span className="text-sm font-bold text-text-faint">{item.step}</span>
                 </div>
                 <h3 className="text-lg font-semibold text-text">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-muted">{item.description}</p>

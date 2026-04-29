@@ -6,12 +6,12 @@ import { useTranslation } from "@/lib/i18n/i18n-provider";
 /* ---------- Mini dashboard mockup for Analytics ---------- */
 function AnalyticsMockup() {
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-200 px-4 py-3"><span className="text-xs font-medium text-slate-400">Dashboard</span></div>
+    <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+      <div className="border-b border-border px-4 py-3"><span className="text-xs font-medium text-text-faint">Dashboard</span></div>
       <div className="p-4">
         <div className="grid grid-cols-3 gap-3">
           {[{ label: "Clicks", value: "12,847" }, { label: "CTR", value: "4.2%" }, { label: "Revenue", value: "8.5M" }].map((s) => (
-            <div key={s.label} className="rounded-lg bg-slate-50 p-3"><p className="text-xs text-slate-400">{s.label}</p><p className="mt-1 text-lg font-bold text-slate-900">{s.value}</p></div>
+            <div key={s.label} className="rounded-lg bg-surface-hover p-3"><p className="text-xs text-text-faint">{s.label}</p><p className="mt-1 text-lg font-bold text-text">{s.value}</p></div>
           ))}
         </div>
         <div className="mt-4 flex items-end gap-1.5" style={{ height: 60 }}>
@@ -42,10 +42,10 @@ function CommissionMockup() {
     { product: "Kem chong nang", amount: "32,000d", status: "Paid", statusColor: "bg-blue-50 text-blue-700" },
   ];
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="border-b border-slate-200 px-4 py-3"><span className="text-xs font-medium text-slate-400">Commissions</span></div>
-      <div className="divide-y divide-slate-100">
-        {items.map((item) => (<div key={item.product} className="flex items-center justify-between px-4 py-3"><div><p className="text-sm font-medium text-slate-900">{item.product}</p><p className="text-xs text-slate-400">{item.amount}</p></div><span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", item.statusColor)}>{item.status}</span></div>))}
+    <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-sm">
+      <div className="border-b border-border px-4 py-3"><span className="text-xs font-medium text-text-faint">Commissions</span></div>
+      <div className="divide-y divide-border">
+        {items.map((item) => (<div key={item.product} className="flex items-center justify-between px-4 py-3"><div><p className="text-sm font-medium text-text">{item.product}</p><p className="text-xs text-text-faint">{item.amount}</p></div><span className={cn("rounded-md px-2 py-0.5 text-xs font-medium", item.statusColor)}>{item.status}</span></div>))}
       </div>
     </div>
   );
@@ -54,12 +54,12 @@ function CommissionMockup() {
 function PlatformMockup() {
   const platforms = [
     { name: "Shopee", links: "2,340", clicks: "45K", color: "border-orange-200 bg-orange-50" },
-    { name: "TikTok Shop", links: "1,120", clicks: "32K", color: "border-slate-200 bg-slate-50" },
+    { name: "TikTok Shop", links: "1,120", clicks: "32K", color: "border-border bg-surface-hover" },
     { name: "Lazada", links: "890", clicks: "18K", color: "border-blue-200 bg-blue-50" },
   ];
   return (
     <div className="space-y-3">
-      {platforms.map((p) => (<div key={p.name} className={cn("rounded-xl border p-4", p.color)}><p className="text-sm font-semibold text-slate-900">{p.name}</p><div className="mt-2 flex gap-6"><div><p className="text-xs text-slate-400">Links</p><p className="text-sm font-bold text-slate-900">{p.links}</p></div><div><p className="text-xs text-slate-400">Clicks</p><p className="text-sm font-bold text-slate-900">{p.clicks}</p></div></div></div>))}
+      {platforms.map((p) => (<div key={p.name} className={cn("rounded-xl border p-4", p.color)}><p className="text-sm font-semibold text-text">{p.name}</p><div className="mt-2 flex gap-6"><div><p className="text-xs text-text-faint">Links</p><p className="text-sm font-bold text-text">{p.links}</p></div><div><p className="text-xs text-text-faint">Clicks</p><p className="text-sm font-bold text-text">{p.clicks}</p></div></div></div>))}
     </div>
   );
 }
@@ -73,19 +73,19 @@ export function Features() {
     { label: t("landing.features.multiPlatform.tag"), title: t("landing.features.multiPlatform.title"), description: t("landing.features.multiPlatform.desc"), visual: <PlatformMockup /> },
   ];
   return (
-    <section id="features" className="bg-[#fafafa] px-6 py-20">
+    <section id="features" className="bg-background px-6 py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-blue-600">{t("landing.features.label")}</p>
-          <h2 className="mt-3 text-3xl font-bold text-slate-900 md:text-4xl">{t("landing.features.title")}</h2>
+          <p className="text-sm font-semibold uppercase tracking-wider text-primary">{t("landing.features.label")}</p>
+          <h2 className="mt-3 text-3xl font-bold text-text md:text-4xl">{t("landing.features.title")}</h2>
         </div>
         <div className="mt-20 space-y-24">
           {features.map((feature, i) => (
             <div key={feature.label} className={cn("grid items-center gap-12 md:grid-cols-2", i % 2 === 1 && "md:[&>*:first-child]:order-2")}>
               <div>
-                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">{feature.label}</span>
-                <h3 className="mt-4 text-2xl font-bold text-slate-900">{feature.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-500">{feature.description}</p>
+                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-primary">{feature.label}</span>
+                <h3 className="mt-4 text-2xl font-bold text-text">{feature.title}</h3>
+                <p className="mt-3 leading-relaxed text-text-muted">{feature.description}</p>
               </div>
               <div>{feature.visual}</div>
             </div>

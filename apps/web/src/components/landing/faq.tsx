@@ -18,20 +18,20 @@ export function FAQ() {
   ];
 
   return (
-    <section className="bg-[#fafafa] px-6 py-20">
+    <section className="bg-background px-6 py-20">
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
-          <h2 className="text-3xl font-bold text-slate-900 md:text-4xl">{t("landing.faq.title")}</h2>
+          <h2 className="text-3xl font-bold text-text md:text-4xl">{t("landing.faq.title")}</h2>
         </div>
         <div className="mt-12 space-y-3">
           {faqs.map((faq, i) => (
-            <div key={i} className="rounded-xl border border-slate-200 bg-white">
+            <div key={i} className="rounded-xl border border-border bg-surface">
               <button onClick={() => setOpenIndex(openIndex === i ? null : i)} className="flex w-full items-center justify-between px-6 py-4 text-left">
-                <span className="text-sm font-semibold text-slate-900">{faq.question}</span>
-                <ChevronDown className={cn("h-5 w-5 flex-shrink-0 text-slate-400 transition-transform", openIndex === i && "rotate-180")} />
+                <span className="text-sm font-semibold text-text">{faq.question}</span>
+                <ChevronDown className={cn("h-5 w-5 flex-shrink-0 text-text-faint transition-transform", openIndex === i && "rotate-180")} />
               </button>
               {openIndex === i && (
-                <div className="border-t border-slate-100 px-6 py-4"><p className="text-sm leading-relaxed text-slate-500">{faq.answer}</p></div>
+                <div className="border-t border-border px-6 py-4"><p className="text-sm leading-relaxed text-text-muted">{faq.answer}</p></div>
               )}
             </div>
           ))}

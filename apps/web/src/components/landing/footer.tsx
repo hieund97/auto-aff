@@ -35,33 +35,33 @@ export function Footer() {
   ];
 
   return (
-    <footer className="border-t border-slate-200 bg-white px-6 py-16">
+    <footer className="border-t border-border bg-surface px-6 py-16">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="text-xl font-bold">
-              <span className="text-slate-900">Auto</span>
+              <span className="text-text">Auto</span>
               <span className="text-blue-600">Aff</span>
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-text-muted">
               {t("landing.footer.desc")}
             </p>
           </div>
           {columns.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-semibold text-slate-900">{col.title}</h3>
+              <h3 className="text-sm font-semibold text-text">{col.title}</h3>
               <ul className="mt-4 space-y-3">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-sm text-slate-500 transition-colors hover:text-slate-900">{link.label}</Link>
+                    <Link href={link.href} className="text-sm text-text-muted transition-colors hover:text-text">{link.label}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <div className="mt-12 border-t border-slate-200 pt-8">
-          <p className="text-center text-sm text-slate-400">{t("landing.footer.copyright")}</p>
+        <div className="mt-12 border-t border-border pt-8">
+          <p className="text-center text-sm text-text-faint">{t("landing.footer.copyright")}</p>
         </div>
       </div>
     </footer>
